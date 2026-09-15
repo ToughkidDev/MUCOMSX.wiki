@@ -1,4 +1,3 @@
-Welcome to the MUCOMSX wiki!
 # MUCOMSX Wiki
 
 **MUCOM88 for MSX — composing guide**
