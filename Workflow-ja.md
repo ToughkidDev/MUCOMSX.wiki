@@ -51,7 +51,7 @@ MUCOM88 WindowsにはFM音色エディタ(`FmToneEditor.exe`)が付属します�
 - **ライブラリファイルへ** — 音色データファイル(慣例として`voice.dat`)に保存し、曲のヘッダの`#voice`から参照します。
 - **MMLの中へ** — エディタで<kbd>Ctrl</kbd>+<kbd>C</kbd>、MMLで<kbd>Ctrl</kbd>+<kbd>V</kbd>すると、`@n:{ ... }`の定義ブロックがソース内にインラインで入ります。
 
-MUCOMSXではインラインのほうが良い場合が多いです。貼り付けた定義は`.MUC`と一緒に移動します。ファイルが2つではなく1つで、食い違う余地がありません。形式と、それでもライブラリが有利な場合については**[FM音色](FM-Voices-ja)**をご覧ください。
+MUCOMSXではインラインのほうが良い場合が多いです。貼り付けた定義は`.MUC`と一緒に移動します。ファイルが2つではなく1つで、食い違う余地がありません。形式と、それでもライブラリが有利な場合については**FM音色**のページで扱う予定です。公開までは上流の[音色データと音色エディタ](https://github.com/onitama/mucom88/wiki/About-voice-data-files-and-voice-editor)をご覧ください。
 
 ---
 
@@ -139,4 +139,4 @@ MUCEDIT SONG.MUC
 | `.MUB`は出たがPCMがない | PCM欠落の警告を無視して書き出した — 直して書き出し直す |
 | 修正が反映されない | コンパイルしたか、そしてPCで直したなら`.MUC`を複製し直したか |
 
-**[トラブルシューティング](Troubleshooting-ja)**できちんと扱います。
+**トラブルシューティング**のページできちんと扱う予定です。公開までは[MUCEditの説明書](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEditJ.md)のエラー・警告リファレンスをご覧ください。

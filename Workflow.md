@@ -51,7 +51,7 @@ Two ways to get a voice out of it:
 - **Into a library file** — save to the voice data file (`voice.dat` by convention), and reference it from the song's header with `#voice`.
 - **Into the MML itself** — copy in the editor with <kbd>Ctrl</kbd>+<kbd>C</kbd>, paste into the MML with <kbd>Ctrl</kbd>+<kbd>V</kbd>, and you get an `@n:{ ... }` definition block inline in the source.
 
-Inline is often the better choice for MUCOMSX. A pasted definition travels with the `.MUC` — one file instead of two, nothing to mismatch. See **[FM Voices](FM-Voices)** for the formats and when a library still wins.
+Inline is often the better choice for MUCOMSX. A pasted definition travels with the `.MUC` — one file instead of two, nothing to mismatch. An **FM Voices** page will cover the formats and when a library still wins; until it is up, see the upstream [voice data and tone editor](https://github.com/onitama/mucom88/wiki/About-voice-data-files-and-voice-editor) page.
 
 ---
 
@@ -139,4 +139,4 @@ The last row catches everyone once. Edit, press play, hear the old version, conc
 | A `.MUB` exports but has no PCM | The missing-PCM warning was ignored — fix it and export again |
 | Edits don't take effect | Compiled? And if you edited on the PC, did you re-copy the `.MUC`? |
 
-**[Troubleshooting](Troubleshooting)** goes through these properly.
+A **Troubleshooting** page will go through these properly; until it is up, the [MUCEdit manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEditE.md) carries the full error and warning reference.

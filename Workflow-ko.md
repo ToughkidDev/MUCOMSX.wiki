@@ -51,7 +51,7 @@ MUCOM88 Windows에는 FM 음색 에디터(`FmToneEditor.exe`)가 들어 있습�
 - **라이브러리 파일로** — 음색 데이터 파일(관례상 `voice.dat`)에 저장하고, 곡 헤더의 `#voice`로 참조합니다.
 - **MML 안으로** — 에디터에서 <kbd>Ctrl</kbd>+<kbd>C</kbd>, MML에 <kbd>Ctrl</kbd>+<kbd>V</kbd> 하면 `@n:{ ... }` 정의 블록이 소스 안에 인라인으로 들어갑니다.
 
-MUCOMSX에서는 인라인이 나은 경우가 많습니다. 붙여넣은 정의는 `.MUC`와 함께 움직입니다. 파일이 둘이 아니라 하나이고, 어긋날 것이 없습니다. 형식과, 그래도 라이브러리가 나은 경우는 **[FM 음색](FM-Voices-ko)**을 보십시오.
+MUCOMSX에서는 인라인이 나은 경우가 많습니다. 붙여넣은 정의는 `.MUC`와 함께 움직입니다. 파일이 둘이 아니라 하나이고, 어긋날 것이 없습니다. 형식과, 그래도 라이브러리가 나은 경우는 **FM 음색** 페이지에서 다룰 예정입니다. 올라오기 전까지는 상류의 [음색 데이터와 음색 에디터](https://github.com/onitama/mucom88/wiki/About-voice-data-files-and-voice-editor) 문서를 참고하십시오.
 
 ---
 
@@ -139,4 +139,4 @@ MUCEDIT SONG.MUC
 | `.MUB`는 나왔는데 PCM이 없음 | PCM 누락 경고를 무시하고 내보냄 — 고치고 다시 내보내기 |
 | 수정이 반영되지 않음 | 컴파일했는지, 그리고 PC에서 고쳤다면 `.MUC`를 다시 복사했는지 |
 
-**[문제 해결](Troubleshooting-ko)**에서 제대로 다룹니다.
+**문제 해결** 페이지에서 제대로 다룰 예정입니다. 올라오기 전까지는 [MUCEdit 설명서](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEdit.md)의 오류·경고 레퍼런스를 참고하십시오.

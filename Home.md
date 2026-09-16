@@ -37,29 +37,28 @@ See **[Workflow](Workflow)** for the whole path, step by step.
 
 ## Pages
 
-### Getting the assets across
+### Available now
 
 | Page | What it covers |
 |---|---|
 | **[Workflow](Workflow)** | The full PC → MSX path, file naming, what to copy and when |
-| **[FM Voices](FM-Voices)** | Designing voices on a PC, the `@` formats, libraries vs. inline definitions |
-| **[PCM and ADPCM](PCM-and-ADPCM)** | Building a bank from WAV files, the K channel, how PCM ends up inside a `.MUB` |
-| **[Rhythm](Rhythm)** | The G channel, its seven-value volume form, writing patterns |
-
-### Writing MML
-
-| Page | What it covers |
-|---|---|
-| **[MML Basics](MML-Basics)** | File structure, header tags, channels A–K, notes, lengths, octaves, tempo |
-| **[MML Reference](MML-Reference)** | Expression commands, repeats, macros, portamento, the advanced table |
-
-### When something goes wrong
-
-| Page | What it covers |
-|---|---|
-| **[Troubleshooting](Troubleshooting)** | Symptom → cause, for silent channels, wrong voices, missing PCM |
-| **[Limits and Specs](Limits-and-Specs)** | Every size limit in one table, and which one you actually hit |
 | **[Tools and Links](Tools-and-Links)** | MUCOM88 Windows, converters, upstream documentation |
+
+### Being written
+
+Not published yet — the titles below are the plan, so they are deliberately not links.
+
+| Page | What it will cover |
+|---|---|
+| MML Basics | File structure, header tags, channels A–K, notes, lengths, octaves, tempo |
+| MML Reference | Expression commands, repeats, macros, portamento, the advanced table |
+| FM Voices | Designing voices on a PC, the `@` formats, libraries vs. inline definitions |
+| PCM and ADPCM | Building a bank from WAV files, the K channel, how PCM ends up inside a `.MUB` |
+| Rhythm | The G channel, its seven-value volume form, writing patterns |
+| Limits and Specs | Every size limit in one table, and which one you actually hit |
+| Troubleshooting | Symptom → cause, for silent channels, wrong voices, missing PCM |
+
+Until those land, the [MUCEdit manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEditE.md) documents the MML syntax and every compile error code, and the upstream [onitama/mucom88 wiki](https://github.com/onitama/mucom88/wiki) is the canonical MUCOM88 reference.
 
 ---
 
