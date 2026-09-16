@@ -8,17 +8,24 @@
 
 ## 전체 모양
 
-```text
-┌─ PC / 윈도우 ───────────────────────┐   ┌─ MSX ───────────────────────────┐
-│                                     │   │                                 │
-│  MUCOM88 Windows                    │   │  MUCEDIT   MML 편집             │
-│    ├ FM 음색 에디터  ──▶ VOICE.DAT ─┼──▶│     │                           │
-│    ├ PCM 뱅크 도구   ──▶ *.BIN ─────┼──▶│     ▼                           │
-│    └ MML 편집기      ──▶ SONG.MUC ──┼──▶│  MUCPLAY   컴파일 · 연주        │
-│                                     │   │     │      MUB / VGM 내보내기   │
-│  (MSX 없이 빠르게 시청)             │   │     ▼                           │
-│                                     │   │  MUBPLAY   완성된 MUB 재생      │
-└─────────────────────────────────────┘   └─────────────────────────────────┘
+```mermaid
+flowchart LR
+  subgraph PC["PC / 윈도우 — MUCOM88 Windows"]
+    direction TB
+    V["FM 음색 에디터"]
+    P["PCM 뱅크 도구"]
+    M["MML 편집기"]
+  end
+  subgraph MSX["MSX"]
+    direction TB
+    E["MUCEDIT<br>MML 편집"]
+    C["MUCPLAY<br>컴파일 · 연주 · MUB / VGM 내보내기"]
+    B["MUBPLAY<br>완성된 MUB 재생"]
+    E --> C --> B
+  end
+  V -- "VOICE.DAT" --> E
+  P -- "PCM .BIN" --> E
+  M -- "SONG.MUC" --> E
 ```
 
 PC에서 시작해야만 하는 것은 아닙니다. 이미 받은 라이브러리의 음색만 쓰면서 SSG와 FM 파트만 작성한다면, MSX 안에서만 지내도 됩니다. PC가 필요해지는 순간은 **아직 아무도 만들지 않은 음색**이 필요할 때, 또는 **자기 샘플**을 쓰고 싶을 때입니다.

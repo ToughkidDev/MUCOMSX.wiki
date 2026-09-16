@@ -23,12 +23,19 @@ MSX 쪽에는 FM 음색 에디터도, PCM 샘플 변환기도 없습니다. 애�
 
 에셋은 평범한 파일로 한 번 건너옵니다. 그다음부터 MSX 쪽은 자급자족합니다.
 
-```text
-   PC / 윈도우                            MSX
-   ─────────────                         ───
-   FmToneEditor  ──▶ VOICE.DAT ────┐
-                                   ├──▶  SONG.MUC  ──▶ 컴파일 ──▶ SONG.MUB
-   WAV 샘플      ──▶ MUCOMPCM.BIN ─┘      (MUCEDIT)   (MUCPLAY / MUC2MUB)
+```mermaid
+flowchart LR
+  subgraph PC["PC / 윈도우"]
+    T["FmToneEditor"]
+    W["WAV 샘플"]
+  end
+  subgraph MSX["MSX"]
+    S["SONG.MUC"]
+    O["SONG.MUB"]
+    S -- "컴파일 — MUCPLAY / MUC2MUB" --> O
+  end
+  T -- "VOICE.DAT" --> S
+  W -- "MUCOMPCM.BIN" --> S
 ```
 
 전체 경로는 **[Workflow](Workflow-ko)**에서 단계별로 다룹니다.

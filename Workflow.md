@@ -8,17 +8,24 @@ This page follows one song from an empty folder to a `.MUB` playing on real hard
 
 ## The shape of it
 
-```text
-┌─ PC / Windows ──────────────────────┐   ┌─ MSX ───────────────────────────┐
-│                                     │   │                                 │
-│  MUCOM88 Windows                    │   │  MUCEDIT   edit the MML         │
-│    ├ FM tone editor  ──▶ VOICE.DAT ─┼──▶│     │                           │
-│    ├ PCM bank tool   ──▶ *.BIN ─────┼──▶│     ▼                           │
-│    └ MML editor      ──▶ SONG.MUC ──┼──▶│  MUCPLAY   compile · play       │
-│                                     │   │     │      export MUB / VGM     │
-│  (audition quickly, no MSX needed)  │   │     ▼                           │
-│                                     │   │  MUBPLAY   play the finished MUB│
-└─────────────────────────────────────┘   └─────────────────────────────────┘
+```mermaid
+flowchart LR
+  subgraph PC["PC / Windows — MUCOM88 Windows"]
+    direction TB
+    V["FM tone editor"]
+    P["PCM bank tool"]
+    M["MML editor"]
+  end
+  subgraph MSX["MSX"]
+    direction TB
+    E["MUCEDIT<br>edit the MML"]
+    C["MUCPLAY<br>compile · play · export MUB / VGM"]
+    B["MUBPLAY<br>play the finished MUB"]
+    E --> C --> B
+  end
+  V -- "VOICE.DAT" --> E
+  P -- "PCM .BIN" --> E
+  M -- "SONG.MUC" --> E
 ```
 
 You do not have to start on the PC. If you only ever write SSG and FM parts using voices that already exist in a library you were given, you can live entirely on the MSX. The PC becomes necessary the moment you want **a voice nobody has made yet**, or **a sample of your own**.

@@ -23,12 +23,19 @@ So the work splits in two:
 
 The assets cross once, as plain files. After that the MSX side is self-sufficient.
 
-```text
-   PC / Windows                          MSX
-   ─────────────                         ───
-   FmToneEditor  ──▶ VOICE.DAT ────┐
-                                   ├──▶  SONG.MUC  ──▶ compile ──▶ SONG.MUB
-   WAV samples   ──▶ MUCOMPCM.BIN ─┘      (MUCEDIT)      (MUCPLAY / MUC2MUB)
+```mermaid
+flowchart LR
+  subgraph PC["PC / Windows"]
+    T["FmToneEditor"]
+    W["WAV samples"]
+  end
+  subgraph MSX["MSX"]
+    S["SONG.MUC"]
+    O["SONG.MUB"]
+    S -- "compile — MUCPLAY / MUC2MUB" --> O
+  end
+  T -- "VOICE.DAT" --> S
+  W -- "MUCOMPCM.BIN" --> S
 ```
 
 See **[Workflow](Workflow)** for the whole path, step by step.

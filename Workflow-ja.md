@@ -8,17 +8,24 @@
 
 ## 全体像
 
-```text
-┌─ PC / Windows ──────────────────────┐   ┌─ MSX ───────────────────────────┐
-│                                     │   │                                 │
-│  MUCOM88 Windows                    │   │  MUCEDIT   MMLの編集            │
-│    ├ FM音色エディタ  ──▶ VOICE.DAT ─┼──▶│     │                           │
-│    ├ PCMバンクツール ──▶ *.BIN ─────┼──▶│     ▼                           │
-│    └ MMLエディタ     ──▶ SONG.MUC ──┼──▶│  MUCPLAY   コンパイル · 再生    │
-│                                     │   │     │      MUB / VGMの書き出し  │
-│  (MSXなしで素早く試聴)              │   │     ▼                           │
-│                                     │   │  MUBPLAY   完成したMUBの再生    │
-└─────────────────────────────────────┘   └─────────────────────────────────┘
+```mermaid
+flowchart LR
+  subgraph PC["PC / Windows — MUCOM88 Windows"]
+    direction TB
+    V["FM音色エディタ"]
+    P["PCMバンクツール"]
+    M["MMLエディタ"]
+  end
+  subgraph MSX["MSX"]
+    direction TB
+    E["MUCEDIT<br>MMLの編集"]
+    C["MUCPLAY<br>コンパイル · 再生 · MUB / VGMの書き出し"]
+    B["MUBPLAY<br>完成したMUBの再生"]
+    E --> C --> B
+  end
+  V -- "VOICE.DAT" --> E
+  P -- "PCM .BIN" --> E
+  M -- "SONG.MUC" --> E
 ```
 
 必ずPCから始めなければならないわけではありません。すでに手元にあるライブラリの音色だけを使い、SSGとFMのパートだけを書くのであれば、MSXの中だけで完結できます。PCが必要になるのは、**まだ誰も作っていない音色**がほしいとき、あるいは**自分のサンプル**を使いたいときです。

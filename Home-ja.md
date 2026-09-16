@@ -23,12 +23,19 @@ MSX側にFM音色エディタもPCMサンプル変換器もありません。そ
 
 素材は普通のファイルとして一度だけ渡ります。そのあとMSX側は自己完結します。
 
-```text
-   PC / Windows                          MSX
-   ─────────────                         ───
-   FmToneEditor  ──▶ VOICE.DAT ────┐
-                                   ├──▶  SONG.MUC  ──▶ コンパイル ──▶ SONG.MUB
-   WAVサンプル   ──▶ MUCOMPCM.BIN ─┘      (MUCEDIT)    (MUCPLAY / MUC2MUB)
+```mermaid
+flowchart LR
+  subgraph PC["PC / Windows"]
+    T["FmToneEditor"]
+    W["WAVサンプル"]
+  end
+  subgraph MSX["MSX"]
+    S["SONG.MUC"]
+    O["SONG.MUB"]
+    S -- "コンパイル — MUCPLAY / MUC2MUB" --> O
+  end
+  T -- "VOICE.DAT" --> S
+  W -- "MUCOMPCM.BIN" --> S
 ```
 
 全体の経路は**[作業の流れ](Workflow-ja)**で順を追って説明します。
