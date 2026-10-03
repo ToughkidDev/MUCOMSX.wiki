@@ -1,5 +1,10 @@
 # Workflow — from Windows to the MSX
 
+## Current extensions and limits
+
+Updated 2026-10-03: editor 60,000 normalized bytes; MUC input 65,536 bytes; total music DATA 122,880 bytes; one page stream 59,546 bytes. Ordinary songs retain MUB8; extensions/large output use muPb 0100. Read [mucomDotNET extensions](MucomDotNET-Extensions), [limits and specs](Limits-and-Specs), and [build availability, CPU performance and verification](Build-and-Verification). CPU auto-acceleration and /N are in the separate CPU validation build, not the existing MucoMSX_261003.zip.
+
+
 🇰🇷 [한국어](Workflow-ko) · 🇯🇵 [日本語](Workflow-ja) · ⬅ [Home](Home)
 
 This page follows one song from an empty folder to a `.MUB` playing on real hardware.
@@ -116,7 +121,7 @@ Then, inside the editor: <kbd>F1</kbd> <kbd>2</kbd> to compile → read the resu
 
 You do **not** need to save before compiling — the editor compiles the buffer in memory. But saving and compiling are different actions, and so is playing; see the [MUCEdit manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEdit.md) if that distinction is new.
 
-For a whole album at once, `MUC2MUB` converts one `.MUC` per run from a DOS batch file, with no session and no playback — and it accepts sources up to 64 KiB, where the editor's buffer stops at 24 KiB.
+For a whole album at once, `MUC2MUB` converts one `.MUC` per run from a DOS batch file, with no session and no playback — and it accepts sources up to 64 KiB, where the editor holds up to 60,000 bytes after newline normalization.
 
 ---
 

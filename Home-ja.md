@@ -1,5 +1,10 @@
 # MUCOMSX Wiki
 
+## 最新の拡張と制限
+
+2026-10-03更新：編集文書は改行正規化後60,000バイト、MUC入力65,536バイト、音楽DATA合計122,880バイト、1ページ列59,546バイトです。通常曲はMUB8、拡張・大容量曲はmuPb 0100を使用します。[mucomDotNET拡張](MucomDotNET-Extensions-ja)、[制限と仕様](Limits-and-Specs)、[ビルド区分・CPU性能・検証制約](Build-and-Verification)を参照してください。CPU自動高速化と/Nは別途CPU検証ビルドのみで、既存MucoMSX_261003.zipには含まれません。
+
+
 **MUCOM88 for MSX — 作曲ガイド**
 
 [リポジトリの説明書](https://github.com/ToughkidDev/MUCOMSX#-documentation--%EB%AC%B8%EC%84%9C--%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88)は*ツールの操作方法*を扱います。どのキーでコンパイルするのか、エラーコードが何を意味するのか、セッションはどう動くのか。この Wiki は*音楽の書き方*を扱います。MMLの書き方と、PCで作ったFM音色・PCMバンクをMSXへ持ち込む方法です。
@@ -12,7 +17,7 @@
 
 **MUCOMSXは音楽を再生します。サウンド素材を作ることはしません。**
 
-MSX側にFM音色エディタもPCMサンプル変換器もありません。そもそもそういう設計ではないのです。YM2608の音色はオペレータのパラメータ25バイトで、いじりながら聴きたいものですし、ADPCMバンクは16ビットのWAVファイルから始まります。どちらも24 KiBのMSXテキストバッファの中で行うには収まりの悪い作業です。
+MSX側にFM音色エディタもPCMサンプル変換器もありません。そもそもそういう設計ではないのです。YM2608の音色はオペレータのパラメータ25バイトで、いじりながら聴きたいものですし、ADPCMバンクは16ビットのWAVファイルから始まります。現在の編集容量は60,000バイトですが、こうした音色・サンプル制作はMSXでのMML編集とは別の作業です。
 
 そこで作業は2つに分かれます。
 
@@ -62,7 +67,7 @@ flowchart LR
 | FM音色 | PCでの音色設計、`@`の各形式、ライブラリ方式とインライン定義 |
 | PCMとADPCM | WAVからバンクを作る、Kチャンネル、PCMが`.MUB`に入るまで |
 | リズム | Gチャンネル、7値の音量形式、パターンの書き方 |
-| 制限と仕様 | すべてのサイズ制限を1つの表に、そして実際にぶつかるのはどれか |
+| 追加の問題解決例 | メモリ、ページ制限、再生負荷の具体例 |
 | トラブルシューティング | 症状 → 原因。鳴らないチャンネル、違う音色、欠けたPCM |
 
 それまでは[MUCEditの説明書](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEditJ.md)がMML文法とすべてのコンパイルエラーコードを扱い、上流の[onitama/mucom88 wiki](https://github.com/onitama/mucom88/wiki)がMUCOM88自体の正典リファレンスです。
@@ -71,11 +76,11 @@ flowchart LR
 
 ## 始める前に
 
-まずMSX側が動く必要があります。要件は[リポジトリのREADME](https://github.com/ToughkidDev/MUCOMSX)にあります — MSX2以降、MSX-DOS2またはNextor、512 KBのマッパー推奨、再生にはMAKOTO(YM2608)カートリッジ。
+まずMSX側が動く必要があります。要件は[リポジトリのREADME](https://github.com/ToughkidDev/MUCOMSX)にあります — MSX2以降、MSX-DOS2またはNextor、十分な空きセグメントを持つ最低512 KiBのマッパー、再生にはMAKOTO(YM2608)カートリッジ。
 
 PC側には[ONION software](https://onitama.tv/mucom88/)の**MUCOM88 Windows**が必要です。単独で動作し、音色エディタとPCMバンクの作成機能はここにあります。
 
-> **文法についての注記。** MUCOMSXはMUCOM88 v1.7系を対象とし、MUB8形式を出力します。MUCOM88向けに書かれたMMLはたいていコンパイルできますが、MUCOMSXはあらゆるMUCOM88派生のビット単位の複製ではありません。この Wiki が制限や挙動を述べるときは**MUCOMSX**を基準にしています。上流プロジェクト自身のリファレンスは[onitama/mucom88 wiki](https://github.com/onitama/mucom88/wiki)をご覧ください。
+> **文法についての注記。** MUCOMSXはMUCOM88 v1.7系に単一YM2608向けmucomDotNET機能を追加しました。通常曲はMUB8、拡張・大容量曲はmuPb 0100を出力します。MUCOM88向けに書かれたMMLはたいていコンパイルできますが、MUCOMSXはあらゆるMUCOM88派生のビット単位の複製ではありません。この Wiki が制限や挙動を述べるときは**MUCOMSX**を基準にしています。上流プロジェクト自身のリファレンスは[onitama/mucom88 wiki](https://github.com/onitama/mucom88/wiki)をご覧ください。
 
 ---
 
