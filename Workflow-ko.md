@@ -2,7 +2,7 @@
 
 ## 최신 확장 기능과 한도
 
-2026-10-03 갱신: 편집 문서는 정규화 후 60,000바이트, MUC 입력은 65,536바이트, 음악 DATA 전체는 122,880바이트, 한 페이지 스트림은 59,546바이트입니다. 일반 곡은 MUB8, 확장·대용량 곡은 muPb 0100을 사용합니다. [mucomDotNET 확장 명령](MucomDotNET-Extensions-ko), [제한값과 사양](Limits-and-Specs), [빌드 구분·CPU 성능·검증 제약](Build-and-Verification)을 함께 보세요. CPU 자동 가속과 /N은 별도 CPU 검증 빌드에만 있으며 기존 MucoMSX_261003.zip에는 없습니다.
+현재 지원 범위: 편집 정규화 60,000바이트, 입력 65,536, 음악 DATA 122,880, OPNA 페이지 59,546, 네이티브 페이지 59,106바이트입니다. 기존 MUB8/muPb를 유지하며 MSX 대상은 msPb0100, SCC/SCC+ SSG 확장은 msPb0101입니다. MSX 대상·연주 CPU 가속·/N은 공개 v0.81에도 포함되어 있습니다. [변경 안내](Release-Update-261013-ko), [SSG 확장](SSG-Extend-ko), [MUCVOICE](MUCVOICE-ko), [한계](Limits-and-Specs), [사용 제한](Limits-and-Specs)을 보세요.
 
 
 🇺🇸 [English](Workflow) · 🇯🇵 [日本語](Workflow-ja) · ⬅ [홈](Home-ko)
@@ -33,7 +33,7 @@ flowchart LR
   M -- "SONG.MUC" --> E
 ```
 
-PC에서 시작해야만 하는 것은 아닙니다. 이미 받은 라이브러리의 음색만 쓰면서 SSG와 FM 파트만 작성한다면, MSX 안에서만 지내도 됩니다. PC가 필요해지는 순간은 **아직 아무도 만들지 않은 음색**이 필요할 때, 또는 **자기 샘플**을 쓰고 싶을 때입니다.
+[MUCVOICE](MUCVOICE-ko)는 DAT/TFI/MUC/VGM 가져오기, 기본 프리셋과 건반 미리 듣기를 제공하는 별도 Screen 2 음색 에디터입니다. MML 편집은 MUCEDIT가 맡습니다. WAV에서 PCM 뱅크를 만드는 작업은 여전히 PC에서 하며 MUCVOICE는 샘플 변환기가 아닙니다.
 
 ---
 
@@ -55,6 +55,8 @@ SONG/
 ---
 
 ## 2단계 — PC에서 FM 음색 설계
+
+MSX의 [MUCVOICE](MUCVOICE-ko)에서 음색을 편집해 DAT 또는 인라인 MUC로 저장한 뒤 곡을 다시 컴파일해도 됩니다. 아래 PC 작업도 선택할 수 있습니다.
 
 MUCOM88 Windows에는 FM 음색 에디터(`FmToneEditor.exe`)가 들어 있습니다. 이걸 쓸 가치가 있는 이유는 플레이어와 연동된다는 점입니다. 메뉴에서 음색 에디터 연동을 켜면 편집한 내용이 **지금 연주 중인 MML에** 반영돼서, 오퍼레이터를 만지면 결과가 바로 들립니다.
 

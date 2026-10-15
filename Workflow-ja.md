@@ -2,7 +2,7 @@
 
 ## 最新の拡張と制限
 
-2026-10-03更新：編集文書は改行正規化後60,000バイト、MUC入力65,536バイト、音楽DATA合計122,880バイト、1ページ列59,546バイトです。通常曲はMUB8、拡張・大容量曲はmuPb 0100を使用します。[mucomDotNET拡張](MucomDotNET-Extensions-ja)、[制限と仕様](Limits-and-Specs)、[ビルド区分・CPU性能・検証制約](Build-and-Verification)を参照してください。CPU自動高速化と/Nは別途CPU検証ビルドのみで、既存MucoMSX_261003.zipには含まれません。
+現在の対応範囲：編集正規化60,000バイト、入力65,536、音楽DATA122,880、OPNAページ59,546、ネイティブページ59,106バイトです。MUB8/muPbを維持しMSX対象はmsPb0100、SCC/SCC+ SSG拡張はmsPb0101です。MSX対象・演奏CPU高速化・/Nは公開v0.81にも含まれます。[変更案内](Release-Update-261013-ja)・[SSG拡張](SSG-Extend-ja)・[MUCVOICE](MUCVOICE-ja)・[制限](Limits-and-Specs)・[使用制限](Limits-and-Specs)へ。
 
 
 🇺🇸 [English](Workflow) · 🇰🇷 [한국어](Workflow-ko) · ⬅ [ホーム](Home-ja)
@@ -33,7 +33,7 @@ flowchart LR
   M -- "SONG.MUC" --> E
 ```
 
-必ずPCから始めなければならないわけではありません。すでに手元にあるライブラリの音色だけを使い、SSGとFMのパートだけを書くのであれば、MSXの中だけで完結できます。PCが必要になるのは、**まだ誰も作っていない音色**がほしいとき、あるいは**自分のサンプル**を使いたいときです。
+[MUCVOICE](MUCVOICE-ja)はDAT/TFI/MUC/VGM読込み、プリセット、鍵盤試聴を備えた別のScreen 2音色エディタです。MML編集はMUCEDITが担当します。WAVからPCMバンクを作る作業は引き続きPC側で行い、MUCVOICEはサンプル変換器ではありません。
 
 ---
 
@@ -55,6 +55,8 @@ SONG/
 ---
 
 ## ステップ2 — PCでFM音色を設計する
+
+MSXの[MUCVOICE](MUCVOICE-ja)で編集しDATまたはインラインMUCへ保存後、曲を再コンパイルしても構いません。以下のPC手順も利用できます。
 
 MUCOM88 WindowsにはFM音色エディタ(`FmToneEditor.exe`)が付属します。これを使う価値があるのは、プレイヤーと連携する点です。メニューで音色エディタとの連携を有効にすると、編集内容が**再生中のMMLに**反映され、オペレータをいじると結果がその場で聞こえます。
 
@@ -150,5 +152,3 @@ MUCEDIT SONG.MUC
 | 曲は鳴るが1パート欠ける | そのチャンネル行が不正 — チャンネル文字が大文字か、1桁目か、後ろに空白かタブがあるか確認 |
 | `.MUB`は出たがPCMがない | PCM欠落の警告を無視して書き出した — 直して書き出し直す |
 | 修正が反映されない | コンパイルしたか、そしてPCで直したなら`.MUC`を複製し直したか |
-
-**トラブルシューティング**のページできちんと扱う予定です。公開までは[MUCEditの説明書](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEditJ.md)のエラー・警告リファレンスをご覧ください。

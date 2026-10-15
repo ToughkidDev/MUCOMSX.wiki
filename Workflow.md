@@ -2,7 +2,7 @@
 
 ## Current extensions and limits
 
-Updated 2026-10-03: editor 60,000 normalized bytes; MUC input 65,536 bytes; total music DATA 122,880 bytes; one page stream 59,546 bytes. Ordinary songs retain MUB8; extensions/large output use muPb 0100. Read [mucomDotNET extensions](MucomDotNET-Extensions), [limits and specs](Limits-and-Specs), and [build availability, CPU performance and verification](Build-and-Verification). CPU auto-acceleration and /N are in the separate CPU validation build, not the existing MucoMSX_261003.zip.
+Updated 2026-10-13: 60,000 normalized editor bytes, 65,536 source bytes, 122,880 music DATA bytes; 59,546 per OPNA page and 59,106 per native page. MUB8/muPb remain supported; native targets use msPb0100 and SCC/SCC+ SSG extension uses msPb0101. Public v0.81 already contains native MSX targets and playback acceleration with /N. See [release changes](Release-Update-261013), [SSG extension](SSG-Extend), [MUCVOICE](MUCVOICE), [limits](Limits-and-Specs) and [usage limits](Limits-and-Specs).
 
 
 🇰🇷 [한국어](Workflow-ko) · 🇯🇵 [日本語](Workflow-ja) · ⬅ [Home](Home)
@@ -33,7 +33,7 @@ flowchart LR
   M -- "SONG.MUC" --> E
 ```
 
-You do not have to start on the PC. If you only ever write SSG and FM parts using voices that already exist in a library you were given, you can live entirely on the MSX. The PC becomes necessary the moment you want **a voice nobody has made yet**, or **a sample of your own**.
+[MUCVOICE](MUCVOICE) is a separate Screen 2 voice editor with DAT/TFI/MUC/VGM import, presets and direct keyboard audition. MML editing remains MUCEDIT’s job. PCM-bank construction from WAV still needs a PC; MUCVOICE is not a sample converter.
 
 ---
 
@@ -55,6 +55,8 @@ Two albums with a same-named `VOICE.DAT` is completely normal. Keep them apart.
 ---
 
 ## Step 2 — Design the FM voices on the PC
+
+Alternatively, use [MUCVOICE](MUCVOICE) on the MSX, save a DAT or export inline MUC voices, and recompile the song. The following PC path remains available.
 
 MUCOM88 Windows ships an FM tone editor (`FmToneEditor.exe`). The part that makes it worth using is that it talks to the player: with the tone-editor link enabled from the menu, your edits are heard **in the currently playing MML**, so you adjust an operator and hear the result immediately.
 
@@ -150,5 +152,3 @@ The last row catches everyone once. Edit, press play, hear the old version, conc
 | Song plays but a part is missing | That channel's line is malformed — check the channel letter is uppercase, at column 1, followed by a space or tab |
 | A `.MUB` exports but has no PCM | The missing-PCM warning was ignored — fix it and export again |
 | Edits don't take effect | Compiled? And if you edited on the PC, did you re-copy the `.MUC`? |
-
-A **Troubleshooting** page will go through these properly; until it is up, the [MUCEdit manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEditE.md) carries the full error and warning reference.

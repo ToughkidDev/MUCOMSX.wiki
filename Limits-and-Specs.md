@@ -1,14 +1,16 @@
 # Limits and Specs / 제한값과 사양 / 制限と仕様
 
-Updated 2026-10-03. These limits describe the current extended build, not every older binary on the Releases page. See [build identification](Build-and-Verification).
+Native targets use msPb0100; SCC/SCC+ SSG extension uses msPb0101. See [MSX targets](MSX-Targets), [SSG extension](SSG-Extend) and [release changes](Release-Update-261013). The muPb paragraphs below describe unprefixed OPNA output, not every container.
+
+Updated 2026-10-13. These limits describe the current extended build, not every older binary on the Releases page. See [usage limits](Limits-and-Specs).
 
 | Item / 항목 / 項目 | Limit / 한도 / 上限 |
 | --- | --- |
 | MUC2MUB / MUCPLAY source input | 65,536 bytes (64 KiB), including comments, tags and line endings |
 | MUCEDIT document | 60,000 bytes after newline normalization, four 16 KiB mapper banks |
 | Total compiled music DATA | 122,880 bytes (120 KiB), including structures and voices |
-| One page event stream | 59,546 bytes |
-| Parts / pages | A–K, each 0–9: up to 110 software pages |
+| One page event stream | OPNA 59,546 bytes; native MSX 59,106 bytes |
+| Parts / pages | OPNA A–K, 0–9 (110); native MSXA–MSXK adds its own page group (up to 220 entries combined). Only documented hardware mappings produce sound |
 | Minimum mapper | 512 KiB, with enough allocatable free segments |
 | Complete MUB file | May exceed 120 KiB because header, tags and PCM are separate; not unlimited |
 
@@ -20,7 +22,7 @@ MUC 파일 크기, 에디터 내부 문서 크기, 컴파일한 음악 DATA, 최
 
 PCM은 사전에 준비한 은행 파일을 MUB export 단계에서 읽어 컨테이너에 붙입니다. 음악 DATA의 120 KiB 한도와 별개입니다. 임의로 큰 PCM·MUB를 모두 재생할 수 있다는 의미는 아닙니다.
 
-512 KiB는 모든 곡과 편집 세션의 동시 적재를 보장하지 않습니다. 검증한 GT 내부 512 KiB 환경에서 Wilderness_s00.mub는 반복 상태 메모리 확보에 실패했습니다. 큰 세션을 유지하면 다음 문서의 안전한 로드에 필요한 임시 공간이 부족할 수 있습니다. 먼저 문서를 저장한 뒤 세션을 해제하거나 도구를 정상 종료하여 여유 메모리를 확보하세요.
+512 KiB는 모든 곡과 편집 세션의 동시 적재를 보장하지 않습니다. 큰 세션을 유지하면 다음 문서의 안전한 로드에 필요한 임시 공간이 부족할 수 있습니다. 먼저 문서를 저장한 뒤 세션을 해제하거나 도구를 정상 종료하여 여유 메모리를 확보하세요.
 
 ## English
 
@@ -30,7 +32,7 @@ Ordinary songs retain MUB8; extended or large songs use muPb 0100. Recompile ins
 
 Export appends a prepared PCM bank read from disk. PCM is separate from the 120 KiB music DATA allowance, but that does not mean arbitrary PCM/MUB sizes are playable.
 
-512 KiB does not guarantee every large song fits alongside a retained editor session. Wilderness_s00.mub failed repeat-state allocation on the tested internal-only 512 KiB GT. Large retained sessions can also prevent transactional loading of the next document. Save your work before releasing the music session or normally exiting the tools to reclaim memory.
+512 KiB does not guarantee every large song fits alongside a retained editor session. Large retained sessions can also prevent transactional loading of the next document. Save your work before releasing the music session or normally exiting the tools to reclaim memory.
 
 ## 日本語
 
@@ -40,11 +42,11 @@ MUCファイル、改行正規化後の編集文書、コンパイル済みDATA�
 
 PCMは事前作成したバンクをexport時にディスクから読み、MUBに付加します。音楽DATA 120 KiBとは別ですが、任意サイズのPCM・MUBの再生を保証しません。
 
-512 KiBは大容量曲と編集セッションの同時保持を保証しません。検証したGT内蔵512 KiB環境ではWilderness_s00.mubの反復状態メモリ確保が失敗しました。大きなセッション保持中は次の文書の安全ロード領域が不足する場合もあります。作業を保存してから音楽セッションを解放するか、ツールを正常終了してメモリを確保してください。
+512 KiBは大容量曲と編集セッションの同時保持を保証しません。大きなセッション保持中は次の文書の安全ロード領域が不足する場合もあります。作業を保存してから音楽セッションを解放するか、ツールを正常終了してメモリを確保してください。
 
 ## More / 관련 문서 / 関連
 
 - [한국어 확장 명령](MucomDotNET-Extensions-ko)
 - [English extension reference](MucomDotNET-Extensions)
 - [日本語拡張ガイド](MucomDotNET-Extensions-ja)
-- [CPU modes, performance, binary identification and test limits](Build-and-Verification)
+- [Memory and file limits](Limits-and-Specs)
