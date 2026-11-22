@@ -1,5 +1,7 @@
 # MUCVOICE v0.5beta — MSX voice editor
 
+> Legacy MUCVOICE manual. Use MUCPlayground for voice and PCM editing with the November toolchain. [22 November 2026 toolchain guide](Release-Update-261122)
+
 [한국어](MUCVOICE-ko) · [日本語](MUCVOICE-ja)
 
 MUCVOICE v0.5beta is included in the toolchain ZIP with MUCEDIT, MUCPLAY, MUC2MUB and MUBPLAY. Open `MUCVOICE/START.MD` for quick help, or the companion documentation ZIP for complete multilingual manuals. Read [release changes](Release-Update-261013).

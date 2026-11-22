@@ -1,5 +1,7 @@
 # MUCVOICE v0.5beta — MSX 음색 에디터
 
+> 구버전 MUCVOICE 설명서입니다. 11월 툴체인에서는 MUCPlayground에서 음색과 PCM을 편집합니다. [2026년 11월 22일 툴체인 사용 안내](Release-Update-261122-ko)
+
 [English](MUCVOICE) · [日本語](MUCVOICE-ja)
 
 MUCVOICE v0.5beta는 기존 네 도구와 같은 툴체인 ZIP에 들어 있습니다. 실행파일 ZIP의 `MUCVOICE/START.MD`에서 빠른 안내를, 별도 문서 ZIP에서 전체 다국어 설명서를 읽을 수 있습니다. 추가 기능과 업데이트 방법은 [릴리즈 안내](Release-Update-261013-ko)를 함께 읽어 주세요.

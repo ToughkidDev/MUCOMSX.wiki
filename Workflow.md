@@ -1,8 +1,8 @@
 # Workflow — from Windows to the MSX
 
-## Current extensions and limits
+## Current release
 
-Updated 2026-10-13: 60,000 normalized editor bytes, 65,536 source bytes, 122,880 music DATA bytes; 59,546 per OPNA page and 59,106 per native page. MUB8/muPb remain supported; native targets use msPb0100 and SCC/SCC+ SSG extension uses msPb0101. Public v0.81 already contains native MSX targets and playback acceleration with /N. See [release changes](Release-Update-261013), [SSG extension](SSG-Extend), [MUCVOICE](MUCVOICE), [limits](Limits-and-Specs) and [usage limits](Limits-and-Specs).
+[22 November 2026 toolchain guide](Release-Update-261122) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
 
 
 🇰🇷 [한국어](Workflow-ko) · 🇯🇵 [日本語](Workflow-ja) · ⬅ [Home](Home)
@@ -24,7 +24,7 @@ flowchart LR
   subgraph MSX["MSX"]
     direction TB
     E["MUCEDIT<br>edit the MML"]
-    C["MUCPLAY<br>compile · play · export MUB / VGM"]
+    C["MUCPLAY<br>compile · play · export MUB"]
     B["MUBPLAY<br>play the finished MUB"]
     E --> C --> B
   end
@@ -33,7 +33,9 @@ flowchart LR
   M -- "SONG.MUC" --> E
 ```
 
-[MUCVOICE](MUCVOICE) is a separate Screen 2 voice editor with DAT/TFI/MUC/VGM import, presets and direct keyboard audition. MML editing remains MUCEDIT’s job. PCM-bank construction from WAV still needs a PC; MUCVOICE is not a sample converter.
+MUCVOICE has been removed from the toolchain. Edit FM voices, SCC waves and PCM banks (including building a PCM bank from WAV files) in [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/) in a web browser, then copy the saved files to the MSX. MML editing on the MSX remains MUCEDIT’s job. See the [MUCPlayground user's guide](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=en#banks); save PCM as a BIN bank, because the MSX compiler does not convert WAVs from `#@pcm`.
+
+File managers such as MM (Multi Mente) start the tools directly: put `.MUB<Tab>MUBPLAY $C` and `.MUC<Tab>MUCPLAY $C` in `MMRET.DAT`, and RETURN on a `.MUC` or `.MUB` plays it and MM comes back afterwards. The launcher `MUCOMSXE.COM` is no longer needed and was removed on 2026-11-19. MUCScope and MUBScope started from MM open their file browser. MUC2MUB, MUCPLAY and MUBPLAY run on an MSX1 too; MUCEDIT and MUCVIEW need an MSX2 or later. MUCVIEW (added on 2026-11-21) is a read-only MUC viewer that compiles, plays and exports through MUCPLAY from its F1 menu; to open a `.MUC` in the viewer from MM instead of playing it, use `.MUC<Tab>MUCVIEW $C` ([manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCView/MUCViewE.md)).
 
 ---
 
@@ -56,7 +58,7 @@ Two albums with a same-named `VOICE.DAT` is completely normal. Keep them apart.
 
 ## Step 2 — Design the FM voices on the PC
 
-Alternatively, use [MUCVOICE](MUCVOICE) on the MSX, save a DAT or export inline MUC voices, and recompile the song. The following PC path remains available.
+Alternatively, edit the voices in the FM bank of [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/), save a VOICE.DAT or insert inline MUC voices, and recompile the song. The following MUCOM88 Windows path remains available.
 
 MUCOM88 Windows ships an FM tone editor (`FmToneEditor.exe`). The part that makes it worth using is that it talks to the player: with the tone-editor link enabled from the menu, your edits are heard **in the currently playing MML**, so you adjust an operator and hear the result immediately.
 
@@ -91,13 +93,13 @@ However you get files onto the MSX — SD card, DirAsDisk, floppy image — this
 
 ### Use 8.3 names, and use them everywhere
 
-Name the files short from the start: `SONG.MUC`, `VOICE.DAT`, `PCM01.BIN`. The compiler reads companion files through DOS FCB paths, which truncate. A header that says
+Name the files short from the start: `SONG.MUC`, `VOICE.DAT`, `PCM01.BIN`. `#pcm` and `#voice` take 8.3 file names only (a stem of up to 8 characters and an extension of up to 3). A header that says
 
 ```muc
 #voice shinobivoice.dat
 ```
 
-needs the file on the MSX to be named `SHINOBIV.DAT` — the first eight characters. It does **not** find the usual `SHINOB~1.DAT` short-name alias that Windows would generate. Two different long names can truncate to the same short name, which is its own kind of confusing.
+is refused with error 21 (`Name not 8.3`). Rename the file to an 8.3 name such as `SHINOBIV.DAT` and write the same name in the tag. Earlier versions cut the long name to its first eight characters; the current tools do not cut it, and they do **not** look up the `SHINOB~1.DAT` short-name alias that a file copied under a long name gets.
 
 Rename on the PC, before you copy, and fix the tag to match.
 
@@ -150,5 +152,5 @@ The last row catches everyone once. Edit, press play, hear the old version, conc
 | FM parts sound wrong, no error | Wrong `VOICE.DAT` picked up — check the working directory, and the 8.3 name |
 | `Warning: PCM file not found` | The `#pcm` name doesn't match the real DOS filename, or the tag is outside the header |
 | Song plays but a part is missing | That channel's line is malformed — check the channel letter is uppercase, at column 1, followed by a space or tab |
-| A `.MUB` exports but has no PCM | The missing-PCM warning was ignored — fix it and export again |
+| A MUB needs its PCM bank | Keep the tagged bank beside the MUB, or embed it with `MUC2MUB SONG.MUC /P`. |
 | Edits don't take effect | Compiled? And if you edited on the PC, did you re-copy the `.MUC`? |

@@ -1,8 +1,8 @@
 # MUCOMSX Wiki
 
-## 最新の拡張と制限
+## 現行版
 
-現在の対応範囲：編集正規化60,000バイト、入力65,536、音楽DATA122,880、OPNAページ59,546、ネイティブページ59,106バイトです。MUB8/muPbを維持しMSX対象はmsPb0100、SCC/SCC+ SSG拡張はmsPb0101です。MSX対象・演奏CPU高速化・/Nは公開v0.81にも含まれます。[変更案内](Release-Update-261013-ja)・[SSG拡張](SSG-Extend-ja)・[MUCVOICE](MUCVOICE-ja)・[制限](Limits-and-Specs)・[使用制限](Limits-and-Specs)へ。
+[2026年11月22日版ツールチェーンの使い方](Release-Update-261122-ja) · コンパイルした音楽DATAの上限は96 KiB（98,304バイト）です。タグやPCMを含むMUBファイルはこれより大きくなることがあります。 [仕様](Limits-and-Specs)
 
 
 **MUCOM88 for MSX — 作曲ガイド**
@@ -15,16 +15,16 @@
 
 ## まず理解しておくこと
 
-**MSXでもFM・SCC/SCC+音色を編集・試聴できるようになりました。**
+**音色・SCC波形・PCMバンクはMUCPlaygroundで編集します。**
 
-[MUCVOICE](MUCVOICE-ja)はDAT/TFI/MUC/VGM読込み、プリセット、鍵盤試聴を備えた別のScreen 2音色エディタです。MML編集はMUCEDITが担当します。WAVからPCMバンクを作る作業は引き続きPC側で行い、MUCVOICEはサンプル変換器ではありません。
+MSX用音色エディタMUCVOICEはツールチェーンから削除しました。Webブラウザーで動く[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)のFM・SCC・PCMバンクは`#voice`（VOICE.DAT）・`#sccvoice`（SCCVOICE.DAT）・`#pcm`のファイルを読み書きし、FM音色・SCC波形・PCMの各エディターで音を聴きながら直せます。WAVからのPCMバンク作成もここで行えます。保存したファイルをMSXのMUCと同じ場所にコピーしてください。MSXでのMML編集はMUCEDITが担当します。ボタン・ショートカット・画面は[MUCPlaygroundユーザーガイド — バンクとエディタ](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ja#banks)を参照してください。
 
 そこで作業は2つに分かれます。
 
 | どこで | 何を |
 |---|---|
-| **PC (Windows)** | 任意のFM設計ツール、WAV変換・PCMバンク作成 |
-| **MSX** | MML編集・コンパイル・演奏・出力、MUCVOICEによるFM/SCC/SCC+音色編集 |
+| **PC（ブラウザー・Windows）** | MUCPlaygroundで音色・SCC波形・PCMバンク編集、任意のMUCOM88 Windowsツール |
+| **MSX** | MML編集・コンパイル・演奏・出力 |
 
 素材は普通のファイルとして一度だけ渡ります。そのあとMSX側は自己完結します。
 
@@ -55,7 +55,7 @@ flowchart LR
 | **[mucomDotNET拡張](MucomDotNET-Extensions-ja)** | ページ、FM3スロット、マクロ、分岐、ポルタメントとADPCM効果 |
 | **[MSXターゲット](MSX-Targets-ja)** | MSX-MUSIC・内蔵PSG・SCC/SCC+のチャンネル配置 |
 | **[SSG拡張](SSG-Extend-ja)** | `#SSGExtend`、`@I`、`@W`、`pe`、`#PCMInvert` |
-| **[MUCVOICE v0.5beta](MUCVOICE-ja)** | FM/SCC音色編集、プリセット、ファイル選択と試聴 |
+| **[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)** | ブラウザーでFM音色・SCC波形・PCMバンク編集（MUCVOICEの代替） |
 | **[制限と仕様](Limits-and-Specs)** | ソース・編集・ページ・DATA・メモリ上限 |
 | **[更新ガイド](Release-Update-261013-ja)** | v0.81以降の変更、互換性、安全な更新 |
 
@@ -63,9 +63,9 @@ flowchart LR
 
 ## 始める前に
 
-まずMSX側が動く必要があります。要件は[リポジトリのREADME](https://github.com/ToughkidDev/MUCOMSX)にあります — MSX2以降、MSX-DOS2またはNextor、十分な空きセグメントを持つ最低512 KiBのマッパー、再生にはMAKOTO(YM2608)カートリッジ。
+まずMSX側が動く必要があります。要件は[リポジトリのREADME](https://github.com/ToughkidDev/MUCOMSX)にあります — MSX1以降（MUCEDITとMUCVIEWはMSX2以降）、MSX-DOS2またはNextor、十分な空きセグメントを持つ最低512 KiBのマッパー、再生にはMAKOTO(YM2608)カートリッジ。
 
-FM/SCC音色はツールチェーンZIP同梱のMUCVOICE v0.5betaでMSX上で編集できます。WAV変換とPCMバンク作成には[ONION software](https://onitama.tv/mucom88/)の**MUCOM88 Windows**を使います。PCのFM音色エディタも選択できます。
+FM音色・SCC波形・PCMバンクは[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)で編集します（ツールチェーンZIPにMUCVOICEは含まれなくなりました）。[ONION software](https://onitama.tv/mucom88/)の**MUCOM88 Windows**とPCのFM音色エディタも選択できます。
 
 ---
 

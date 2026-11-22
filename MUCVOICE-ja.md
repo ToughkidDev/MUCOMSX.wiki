@@ -1,5 +1,7 @@
 # MUCVOICE v0.5beta — MSX音色エディタ
 
+> 旧版MUCVOICEの説明書です。11月版での音色・PCMの編集にはMUCPlaygroundを使います。 [2026年11月22日版ツールチェーンの使い方](Release-Update-261122-ja)
+
 [한국어](MUCVOICE-ko) · [English](MUCVOICE)
 
 MUCVOICE v0.5betaは既存4ツールと同じツールチェーンZIPに含まれます。`MUCVOICE/START.MD`にクイックガイド、別のドキュメントZIPに全多言語説明書があります。[変更点](Release-Update-261013-ja)も参照してください。

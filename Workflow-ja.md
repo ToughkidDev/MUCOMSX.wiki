@@ -1,8 +1,8 @@
 # 作業の流れ — WindowsからMSXへ
 
-## 最新の拡張と制限
+## 現行版
 
-現在の対応範囲：編集正規化60,000バイト、入力65,536、音楽DATA122,880、OPNAページ59,546、ネイティブページ59,106バイトです。MUB8/muPbを維持しMSX対象はmsPb0100、SCC/SCC+ SSG拡張はmsPb0101です。MSX対象・演奏CPU高速化・/Nは公開v0.81にも含まれます。[変更案内](Release-Update-261013-ja)・[SSG拡張](SSG-Extend-ja)・[MUCVOICE](MUCVOICE-ja)・[制限](Limits-and-Specs)・[使用制限](Limits-and-Specs)へ。
+[2026年11月22日版ツールチェーンの使い方](Release-Update-261122-ja) · コンパイルした音楽DATAの上限は96 KiB（98,304バイト）です。タグやPCMを含むMUBファイルはこれより大きくなることがあります。 [仕様](Limits-and-Specs)
 
 
 🇺🇸 [English](Workflow) · 🇰🇷 [한국어](Workflow-ko) · ⬅ [ホーム](Home-ja)
@@ -24,7 +24,7 @@ flowchart LR
   subgraph MSX["MSX"]
     direction TB
     E["MUCEDIT<br>MMLの編集"]
-    C["MUCPLAY<br>コンパイル · 再生 · MUB / VGMの書き出し"]
+    C["MUCPLAY<br>コンパイル · 再生 · MUBの書き出し"]
     B["MUBPLAY<br>完成したMUBの再生"]
     E --> C --> B
   end
@@ -33,7 +33,9 @@ flowchart LR
   M -- "SONG.MUC" --> E
 ```
 
-[MUCVOICE](MUCVOICE-ja)はDAT/TFI/MUC/VGM読込み、プリセット、鍵盤試聴を備えた別のScreen 2音色エディタです。MML編集はMUCEDITが担当します。WAVからPCMバンクを作る作業は引き続きPC側で行い、MUCVOICEはサンプル変換器ではありません。
+MUCVOICEはツールチェーンから削除しました。FM音色、SCC波形、PCMバンク（WAVからのPCMバンク作成を含む）はWebブラウザーの[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)で編集し、保存したファイルをMSXへコピーしてください。MSXでのMML編集はMUCEDITが担当します。[MUCPlaygroundユーザーガイド](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ja#banks)を参照し、MSXのコンパイラは`#@pcm`のWAV変換を行わないため、PCMはBINバンクで保存してください。
+
+MM（Multi Mente）などのファイル管理ソフトからは、ツールを直接起動できます。`MMRET.DAT`に`.MUB<タブ>MUBPLAY $C`と`.MUC<タブ>MUCPLAY $C`を書くと、`.MUC`・`.MUB`でRETURNを押して演奏し、終わるとMMに戻ります。起動ツール`MUCOMSXE.COM`は不要になったため、2026-11-19に外しました。MMからMUCScope・MUBScopeを起動すると、ファイルブラウザーで始まります。MUC2MUB・MUCPLAY・MUBPLAYはMSX1でも動作し、MUCEDITとMUCVIEWはMSX2以上が必要です。MUCVIEW（2026-11-21追加）は、MUCを読み取り専用で開き、F1メニューからMUCPLAYを呼んでコンパイル・演奏・MUB書き出しを行うビューアです。MMで`.MUC`をすぐ演奏せずビューアで開くには、`.MUC<タブ>MUCVIEW $C`を書きます（[説明書](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCView/MUCViewJ.md)）。
 
 ---
 
@@ -56,7 +58,7 @@ SONG/
 
 ## ステップ2 — PCでFM音色を設計する
 
-MSXの[MUCVOICE](MUCVOICE-ja)で編集しDATまたはインラインMUCへ保存後、曲を再コンパイルしても構いません。以下のPC手順も利用できます。
+[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)のFMバンクで音色を編集してVOICE.DATに保存するか、MUC内のインライン音色として挿入し、曲を再コンパイルしても構いません。以下のMUCOM88 Windowsの手順も利用できます。
 
 MUCOM88 WindowsにはFM音色エディタ(`FmToneEditor.exe`)が付属します。これを使う価値があるのは、プレイヤーと連携する点です。メニューで音色エディタとの連携を有効にすると、編集内容が**再生中のMMLに**反映され、オペレータをいじると結果がその場で聞こえます。
 
@@ -91,13 +93,13 @@ SDカードでもDirAsDiskでもフロッピーイメージでも、曲を静か
 
 ### 8.3の名前を、どこでも一貫して
 
-最初から短く付けてください。`SONG.MUC`、`VOICE.DAT`、`PCM01.BIN`。コンパイラは同伴ファイルをDOSのFCBパス経由で読むため、そこで名前が切り詰められます。ヘッダに
+最初から短く付けてください。`SONG.MUC`、`VOICE.DAT`、`PCM01.BIN`。`#pcm`と`#voice`には8.3形式のファイル名だけを書けます（主名8文字まで、拡張子3文字まで）。ヘッダに
 
 ```muc
 #voice shinobivoice.dat
 ```
 
-と書いてあれば、MSX側のファイルは先頭8文字の`SHINOBIV.DAT`という名前である必要があります。Windowsが生成する`SHINOB~1.DAT`のような短縮名の別名を探してくれることは**ありません**。異なる長い名前2つが同じ短い名前に切り詰められるのも、それはそれで混乱のもとです。
+と書いてあれば、エラー21（`Name not 8.3`）となり、コンパイルしません。ファイル名を`SHINOBIV.DAT`のような8.3名に変え、タグにも同じ名前を書いてください。以前の版は長い名前を先頭8文字に切り詰めて開いていましたが、現在は切り詰めず、長い名前でコピーしたファイルに付く`SHINOB~1.DAT`のような短縮名の別名を探すことも**ありません**。
 
 複製する前にPCで名前を変え、タグも合わせて直してください。
 
@@ -150,5 +152,5 @@ MUCEDIT SONG.MUC
 | エラーは出ないのにFMパートの音がおかしい | 別の`VOICE.DAT`を拾っている — カレントディレクトリと8.3名を確認 |
 | `Warning: PCM file not found` | `#pcm`の名前が実際のDOSファイル名と違う、またはタグがヘッダの外にある |
 | 曲は鳴るが1パート欠ける | そのチャンネル行が不正 — チャンネル文字が大文字か、1桁目か、後ろに空白かタブがあるか確認 |
-| `.MUB`は出たがPCMがない | PCM欠落の警告を無視して書き出した — 直して書き出し直す |
+| MUBでPCMが鳴らない | タグで指定したバンクをMUBと同じフォルダーに置くか、`MUC2MUB SONG.MUC /P` で組み込みます。 |
 | 修正が反映されない | コンパイルしたか、そしてPCで直したなら`.MUC`を複製し直したか |

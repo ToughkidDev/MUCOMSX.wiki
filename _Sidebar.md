@@ -3,35 +3,38 @@
 **🇺🇸 English**
 
 - [Home](Home)
+- [22 November 2026 toolchain guide](Release-Update-261122)
 - [Workflow](Workflow)
 - [mucomDotNET extensions](MucomDotNET-Extensions)
 - [Limits and specs](Limits-and-Specs)
-- [Update guide](Release-Update-261013)
+- [October 2026 archive](Release-Update-261013)
 - [Native MSX targets](MSX-Targets)
 - [SCC / SSG extension](SSG-Extend)
-- [MUCVOICE voice editor](MUCVOICE)
+- [Voice/PCM editing: MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)
 
 **🇰🇷 한국어**
 
 - [홈](Home-ko)
+- [2026년 11월 22일 툴체인 사용 안내](Release-Update-261122-ko)
 - [작업 흐름](Workflow-ko)
 - [mucomDotNET 확장 명령](MucomDotNET-Extensions-ko)
 - [제한값과 사양](Limits-and-Specs)
-- [업데이트 안내](Release-Update-261013-ko)
+- [2026년 10월판 기록](Release-Update-261013-ko)
 - [MSX 대상](MSX-Targets-ko)
 - [SCC / SSG 확장](SSG-Extend-ko)
-- [MUCVOICE 음색 에디터](MUCVOICE-ko)
+- [음색·PCM 편집: MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)
 
 **🇯🇵 日本語**
 
 - [ホーム](Home-ja)
+- [2026年11月22日版ツールチェーンの使い方](Release-Update-261122-ja)
 - [作業の流れ](Workflow-ja)
 - [mucomDotNET拡張](MucomDotNET-Extensions-ja)
 - [制限と仕様](Limits-and-Specs)
-- [更新ガイド](Release-Update-261013-ja)
+- [2026年10月版の記録](Release-Update-261013-ja)
 - [MSXターゲット](MSX-Targets-ja)
 - [SCC / SSG拡張](SSG-Extend-ja)
-- [MUCVOICE音色エディタ](MUCVOICE-ja)
+- [音色・PCM編集：MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)
 
 ---
 

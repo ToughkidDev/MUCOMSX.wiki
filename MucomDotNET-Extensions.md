@@ -2,7 +2,7 @@
 
 > A–K’s 110-page descriptions concern OPNA parts. See [MSX targets](MSX-Targets) for native parts, msPb formats and native page limits.
 
-Updated 2026-10-13. This guide covers the implemented extensions for one MAKOTO YM2608, not every mucomDotNET chip or file layout. See [updates and compatibility](Limits-and-Specs). The detailed Korean guide contains additional explanations: [한국어](MucomDotNET-Extensions-ko).
+Updated 2026-11-22. This guide covers the implemented extensions for one MAKOTO YM2608, not every mucomDotNET chip or file layout. See [updates and compatibility](https://github.com/ToughkidDev/MUCOMSX/blob/main/shared/docs/RELEASE_NOTES.md). The detailed Korean guide contains additional explanations: [한국어](MucomDotNET-Extensions-ko).
 
 See the [update and compatibility guide](Release-Update-261013). This version supports MSX-MUSIC/PSG, playback acceleration with /N, SCC/SCC+ SSG and PCMInvert. Older MUB players may not support msPb0101.
 
@@ -12,12 +12,12 @@ See the [update and compatibility guide](Release-Update-261013). This version su
 | --- | --- |
 | MUC compiler input | 65,536 bytes including tags, comments and line endings |
 | Editor document | 60,000 bytes after newline normalization, four 16 KiB banks |
-| Total compiled music DATA | 122,880 bytes including structural and voice data |
+| Total compiled music DATA | 98,304 bytes including structural and voice data |
 | One page event stream | 59,546 bytes |
 | Software pages | A–K, pages 0–9 per part, up to 110 |
 | Minimum mapper | 512 KiB; CPU acceleration adds no mapper bank |
 
-The total MUB file also contains its header, tags and PCM. It can exceed 120 KiB. The compiler loads source into mapped memory, compiles and validates music DATA there, then writes the container. Export reads the specified prebuilt PCM bank from disk and appends it; this is not WAV conversion or a resident PCM block inside compiled music DATA.
+The total MUB file also contains its header, tags and PCM. It can exceed 96 KiB. The compiler loads source into mapped memory, compiles and validates music DATA there, then writes the container. Export reads the specified prebuilt PCM bank from disk and appends it; this is not WAV conversion or a resident PCM block inside compiled music DATA.
 
 Unextended songs retain MUB8. Extensions and large output use the muPb 0100 path, with the required mucomDotNET driver tag on export. Both use .MUB filenames. Comments and uncalled macros do not by themselves count as used extensions. Do not change a signature to convert formats. Mixing legacy four-byte FM3 S data with extended 16-bit S can be rejected; explicitly use #driver mucomDotNET for an extended score.
 
@@ -115,12 +115,12 @@ K examples require PCM sample 1. They show separate examples of MIDI portamento,
 
 y0,port,address,value writes to the first OPNA, port 0/1, address/value 0–255. Other chip IDs are rejected. Raw timer/key/PCM writes may conflict with driver state.
 
-The current version adds compile-time #PCMInvert and an SCC/SCC+ mono/32-sample approximation of #SSGExtend, pe, @I and @W via msPb0101. Automatic detection prefers SCC+ and falls back to SCC; VGM uses common SCC port 0. See [SSG extension requirements and limitations](SSG-Extend). Full virtual SSG stereo/64-sample resolution and arbitrary waves combined with hardware envelopes are not reproduced.
+The current version adds compile-time #PCMInvert and an SCC/SCC+ mono/32-sample approximation of #SSGExtend, pe, @I and @W via msPb0101. Automatic detection prefers SCC+ and falls back to SCC. See [SSG extension requirements and limitations](SSG-Extend). Full virtual SSG stereo/64-sample resolution and arbitrary waves combined with hardware envelopes are not reproduced.
 
 Not implemented: #@pcm WAV-to-ADPCM bank creation; PCn and quoted IDE part memos; additional OPNA/OPNB/OPM hardware and @M voices. Prebuilt PCM banks and real hardware S/m envelopes are supported. External muPb support is limited to the supported first-OPNA layout, not arbitrary multi-chip containers.
 
 ## Editor and playback checks
 
-Use a matching build set, release old sessions before replacing binaries, and follow load → edit → compile → play → EXPMUB → MUBPLAY → EXPVGM. MUCPLAY filename mode compiles MUC; it does not open disk MUB. Editor compiler drafts use LF while normal saves may use CRLF: use identical source bytes, voices and PCM for full MUB comparisons.
+Use a matching build set, release old sessions before replacing binaries, and follow load → edit → compile → play → EXPMUB → MUBPLAY. MUCPLAY filename mode compiles MUC; it does not open disk MUB. Editor compiler drafts use LF while normal saves may use CRLF: use identical source bytes, voices and PCM for full MUB comparisons.
 
-A 512 KiB machine may lack temporary loading/repeat-state memory while retaining a large session. Normal exit and relaunch can free it; this need not mean rebooting. Format checks and average timing are not proof of perfect real-time playback. See [release notes](Limits-and-Specs) for CPU options, measured results and unresolved limits.
+A 512 KiB machine may lack temporary loading/repeat-state memory while retaining a large session. Normal exit and relaunch can free it; this need not mean rebooting. Format checks and average timing are not proof of perfect real-time playback. See [release notes](https://github.com/ToughkidDev/MUCOMSX/blob/main/shared/docs/RELEASE_NOTES.md) for CPU options, measured results and unresolved limits.
