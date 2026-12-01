@@ -2,7 +2,7 @@
 
 Native compatibility rows use msPb0100, SCC-based SSG extension uses msPb0101, and packed MSX chip extensions use msPb0103–010A. See [native targets](MSX-Targets) and [SSG extension](SSG-Extend).
 
-Package dated 22 November 2026. [Release guide](Release-Update-261122)
+Package dated 1 December 2026. [v1.5.1-Stable release notes](Release-Update-261201) · [Toolchain usage guide](Release-Update-261122)
 
 | Item / 항목 / 項目 | Limit / 한도 / 上限 |
 | --- | --- |

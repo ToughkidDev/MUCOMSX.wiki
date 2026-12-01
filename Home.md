@@ -2,6 +2,8 @@
 
 ## Current release
 
+**[v1.5.1-Stable release notes](Release-Update-261201)** · 1 December 2026
+
 [22 November 2026 toolchain guide](Release-Update-261122) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
 
 

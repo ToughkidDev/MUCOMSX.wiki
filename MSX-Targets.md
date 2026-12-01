@@ -1,5 +1,7 @@
 # MSX-MUSIC and internal PSG compatibility targets
 
+[v1.5.1-Stable release notes](Release-Update-261201)
+
 The MSX chip extension commands on PSG, SCC and OPLL rows use packed profiles `msPb0103–010A`. See [MSX chip commands](https://github.com/ToughkidDev/MUCOMSX/blob/main/MucoMSXExtension/readme.md).
 
 Install MUC2MUB, MUCPLAY and MUBPLAY with the matching build of each `.MXR`, in the current DOS directory or `PATH`. Modules load at startup, never during playback ticks. Music DATA is limited to 96KiB (98,304 bytes).
