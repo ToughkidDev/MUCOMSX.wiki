@@ -3,6 +3,7 @@
 **🇺🇸 English**
 
 - [Home](Home)
+- [v1.5.3-Stable release notes](Release-Update-261212)
 - [v1.5.1-Stable release notes](Release-Update-261201)
 - [22 November 2026 toolchain guide](Release-Update-261122)
 - [Workflow](Workflow)
@@ -16,6 +17,7 @@
 **🇰🇷 한국어**
 
 - [홈](Home-ko)
+- [v1.5.3-Stable 변경 사항](Release-Update-261212-ko)
 - [v1.5.1-Stable 변경 사항](Release-Update-261201-ko)
 - [2026년 11월 22일 툴체인 사용 안내](Release-Update-261122-ko)
 - [작업 흐름](Workflow-ko)
@@ -29,6 +31,7 @@
 **🇯🇵 日本語**
 
 - [ホーム](Home-ja)
+- [v1.5.3-Stable の変更点](Release-Update-261212-ja)
 - [v1.5.1-Stable の変更点](Release-Update-261201-ja)
 - [2026年11月22日版ツールチェーンの使い方](Release-Update-261122-ja)
 - [作業の流れ](Workflow-ja)

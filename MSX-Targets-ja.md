@@ -1,6 +1,6 @@
 # MSX-MUSIC・内蔵PSGへの互換出力
 
-[v1.5.1-Stable の変更点](Release-Update-261201-ja)
+[v1.5.3-Stable の変更点](Release-Update-261212-ja)
 
 PSG・SCC・OPLLの行で使うMSXチップ拡張コマンドはパック形式 `msPb0103–010A` にコンパイルされます。[MSXチップ拡張コマンド](https://github.com/ToughkidDev/MUCOMSX/blob/main/MucoMSXExtension/readme.ja.md).
 

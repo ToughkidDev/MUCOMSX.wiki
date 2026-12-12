@@ -2,7 +2,7 @@
 
 ## 現行版
 
-**[v1.5.1-Stable の変更点](Release-Update-261201-ja)** · 2026年12月1日
+**[v1.5.3-Stable の変更点](Release-Update-261212-ja)** · 2026年12月12日 · [前の版：v1.5.1-Stable](Release-Update-261201-ja)
 
 [2026年11月22日版ツールチェーンの使い方](Release-Update-261122-ja) · コンパイルした音楽DATAの上限は96 KiB（98,304バイト）です。タグやPCMを含むMUBファイルはこれより大きくなることがあります。 [仕様](Limits-and-Specs)
 

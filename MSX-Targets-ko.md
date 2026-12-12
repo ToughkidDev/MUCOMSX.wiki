@@ -1,6 +1,6 @@
 # MSX-MUSIC·내부 PSG 호환 연주
 
-[v1.5.1-Stable 변경 사항](Release-Update-261201-ko)
+[v1.5.3-Stable 변경 사항](Release-Update-261212-ko)
 
 PSG·SCC·OPLL 행에서 사용하는 MSX 칩 확장 명령은 패킹 형식 `msPb0103–010A`로 컴파일됩니다. [MSX 칩 확장 명령](https://github.com/ToughkidDev/MUCOMSX/blob/main/MucoMSXExtension/readme.ko.md).
 

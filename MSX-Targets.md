@@ -1,6 +1,6 @@
 # MSX-MUSIC and internal PSG compatibility targets
 
-[v1.5.1-Stable release notes](Release-Update-261201)
+[v1.5.3-Stable release notes](Release-Update-261212)
 
 The MSX chip extension commands on PSG, SCC and OPLL rows use packed profiles `msPb0103–010A`. See [MSX chip commands](https://github.com/ToughkidDev/MUCOMSX/blob/main/MucoMSXExtension/readme.md).
 

@@ -2,13 +2,14 @@
 
 Native compatibility rows use msPb0100, SCC-based SSG extension uses msPb0101, and packed MSX chip extensions use msPb0103–010A. See [native targets](MSX-Targets) and [SSG extension](SSG-Extend).
 
-Package dated 1 December 2026. [v1.5.1-Stable release notes](Release-Update-261201) · [Toolchain usage guide](Release-Update-261122)
+Package dated 12 December 2026. [v1.5.3-Stable release notes](Release-Update-261212) · [Toolchain usage guide](Release-Update-261122)
 
 | Item / 항목 / 項目 | Limit / 한도 / 上限 |
 | --- | --- |
 | MUC2MUB / MUCPLAY source input | 65,536 bytes (64 KiB), including comments, tags and line endings |
 | MUCEDIT document | 60,000 bytes after newline normalization, four 16 KiB mapper banks |
 | Total compiled music DATA | 98,304 bytes (96 KiB), including structures and voices |
+| FM voices in one song / 한 곡의 FM 음색 / 1曲のFM音色 | 96 (error 4 at the 97th). A MUB with 33 or more voices needs the v1.5.3-Stable players or later |
 | One page event stream | OPNA 59,546 bytes; native MSX 59,106 bytes |
 | Parts / pages | OPNA A–K, 0–9 (110); native MSXA–MSXK adds its own page group (up to 220 entries combined). Only documented hardware mappings produce sound |
 | Minimum mapper | 512 KiB, with enough allocatable free segments |

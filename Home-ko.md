@@ -2,7 +2,7 @@
 
 ## 현재 배포본
 
-**[v1.5.1-Stable 변경 사항](Release-Update-261201-ko)** · 2026년 12월 1일
+**[v1.5.3-Stable 변경 사항](Release-Update-261212-ko)** · 2026년 12월 12일 · [이전: v1.5.1-Stable](Release-Update-261201-ko)
 
 [2026년 11월 22일 툴체인 사용 안내](Release-Update-261122-ko) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
 
