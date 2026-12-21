@@ -2,14 +2,13 @@
 
 ## 현재 배포본
 
-**[v1.5.3-Stable 변경 사항](Release-Update-261212-ko)** · 2026년 12월 12일 · [이전: v1.5.1-Stable](Release-Update-261201-ko)
+**[v1.6.0-Stable 변경 사항](Release-Update-261221-ko)** · 2026년 12월 21일 · [v1.5.3-Stable](Release-Update-261212-ko)
 
-[2026년 11월 22일 툴체인 사용 안내](Release-Update-261122-ko) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
-
+[다운로드](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
 
 **MUCOM88 for MSX — 작곡 가이드**
 
-[저장소의 설명서](https://github.com/ToughkidDev/MUCOMSX#-documentation--%EB%AC%B8%EC%84%9C--%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88)는 *툴을 어떻게 다루는지*를 다룹니다. 어떤 키가 컴파일인지, 오류 코드가 무슨 뜻인지, 세션이 어떻게 동작하는지. 이 위키는 *음악을 어떻게 쓰는지*를 다룹니다. MML 작성 요령과, PC에서 만든 FM 음색·PCM 뱅크를 MSX로 가져오는 방법입니다.
+[저장소의 설명서](https://github.com/ToughkidDev/MUCOMSX)는 *툴을 어떻게 다루는지*를 다룹니다. 어떤 키가 컴파일인지, 오류 코드가 무슨 뜻인지, 세션이 어떻게 동작하는지. 이 위키는 *음악을 어떻게 쓰는지*를 다룹니다. MML 작성 요령과, PC에서 만든 FM 음색·PCM 뱅크를 MSX로 가져오는 방법입니다.
 
 🇺🇸 [English](Home) · 🇯🇵 [日本語](Home-ja)
 
@@ -32,8 +31,8 @@ MSX용 음색 에디터 MUCVOICE는 툴체인에서 빠졌습니다. 웹 브라�
 
 ```mermaid
 flowchart LR
-  subgraph PC["PC / 윈도우"]
-    T["FmToneEditor"]
+  subgraph PC["PC"]
+    T["MUCPlayground"]
     W["WAV 샘플"]
   end
   subgraph MSX["MSX"]
@@ -41,8 +40,9 @@ flowchart LR
     O["SONG.MUB"]
     S -- "컴파일 — MUCPLAY / MUC2MUB" --> O
   end
-  T -- "VOICE.DAT" --> S
-  W -- "MUCOMPCM.BIN" --> S
+  T -- "VOICE.DAT / SCCVOICE.DAT" --> S
+  W --> T
+  T -- "MUCOMPCM.BIN" --> S
 ```
 
 전체 경로는 **[Workflow](Workflow-ko)**에서 단계별로 다룹니다.
@@ -59,7 +59,8 @@ flowchart LR
 | **[SSG 확장](SSG-Extend-ko)** | `#SSGExtend`, `@I`, `@W`, `pe`, `#PCMInvert` |
 | **[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)** | 브라우저에서 FM 음색·SCC 파형·PCM 뱅크 편집 (MUCVOICE 대체) |
 | **[제한값과 사양](Limits-and-Specs)** | 소스·편집·페이지·DATA·메모리 한도 |
-| **[업데이트 안내](Release-Update-261013-ko)** | v0.81 이후 변경, 호환성과 안전한 교체 |
+| [MUCScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCScope/MUCScope_User_Guide_KO.md) · [MUBScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUBScope/MUBScope_User_Guide_KO.md) | MSX2 이상. 일반 Z80은 파일 브라우저, Z80B·R800·OCM은 전체 화면을 지원합니다. |
+| **[v1.6.0-Stable 변경 사항](Release-Update-261221-ko)** | 설치, 악보 재컴파일과 연주 변경 사항 |
 
 MML 기본 문법과 컴파일 오류는 [MUCEdit 설명서](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEdit.md)를 확인하세요.
 
@@ -67,7 +68,9 @@ MML 기본 문법과 컴파일 오류는 [MUCEdit 설명서](https://github.com/
 
 ## 시작하기 전에
 
-MSX 쪽이 먼저 동작해야 합니다. 요구 사항은 [저장소 README](https://github.com/ToughkidDev/MUCOMSX)에 있습니다 — MSX1 이상(MUCEDIT와 MUCVIEW는 MSX2 이상), MSX-DOS2 또는 Nextor, 충분한 여유 세그먼트가 있는 최소 512 KiB 매퍼, 연주하려면 MAKOTO(YM2608) 카트리지.
+MSX-DOS 2 또는 Nextor와 512 KiB 이상의 매퍼 RAM이 필요합니다. 여유 세그먼트도 확보하세요. MUC2MUB·MUCPLAY·MUBPLAY는 MSX1부터, MUCEDIT·MUCVIEW와 두 스코프는 **MSX2 이상**에서 사용합니다.
+
+MUCPLAY와 MUBPLAY는 Makoto 없이도 내장 PSG 파트를 연주합니다. 음원 칩을 찾지 못하면 경고를 표시하고 사용 가능한 파트로 계속 연주합니다. [MSX 대상별 출력](MSX-Targets-ko)에서 파트 배정을 확인하세요.
 
 FM 음색·SCC 파형·PCM 뱅크는 [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)에서 편집합니다(툴체인 ZIP에는 MUCVOICE가 더 이상 들어 있지 않습니다). [ONION software](https://onitama.tv/mucom88/)의 **MUCOM88 Windows**와 PC FM 음색 에디터도 선택해 사용할 수 있습니다.
 

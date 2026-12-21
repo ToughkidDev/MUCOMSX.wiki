@@ -1,10 +1,10 @@
 # MUCVOICE v0.5beta — MSX音色エディタ
 
-> 旧版MUCVOICEの説明書です。11月版での音色・PCMの編集にはMUCPlaygroundを使います。 [2026年11月22日版ツールチェーンの使い方](Release-Update-261122-ja)
+> 旧版のMUCVOICEマニュアルです。v1.6.0-StableでFM音色・SCC波形・PCMバンクを編集するには以下をご覧ください。 [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ja#banks) · [v1.6.0-Stable の変更点](Release-Update-261221-ja)
 
 [한국어](MUCVOICE-ko) · [English](MUCVOICE)
 
-MUCVOICE v0.5betaは既存4ツールと同じツールチェーンZIPに含まれます。`MUCVOICE/START.MD`にクイックガイド、別のドキュメントZIPに全多言語説明書があります。[変更点](Release-Update-261013-ja)も参照してください。
+当時のツールチェーンZIPにはMUCVOICE v0.5betaと既存4ツールが含まれていました。`MUCVOICE/START.MD`にクイックガイド、別のドキュメントZIPに全多言語説明書があります。[変更点](Release-Update-261013-ja)も参照してください。
 
 MSX-DOS2/NextorのScreen 2でYM2608 FM・SCC/SCC+音色を編集します。512KiBマッパー環境を推奨します。FM試聴はMAKOTO、SCC試聴はSCC/SCC+が必要です。`MUCVOICE /TEXT`で数値型画面を使えます。
 
@@ -35,6 +35,6 @@ FM12種・SCC32種は独自合成プリセットです。取り込む音色の�
 
 ## 詳細説明書
 
-ZIPの`README.TXT`・`QUICK.TXT`・`KEYBOARD.txt`・`PRESETS.TXT`・`TFI.txt`・`MUCIO.txt`・`VGMIO.txt`・`USABILITY.txt`が原本です。[個別文書](https://github.com/ToughkidDev/MUCOMSX/tree/main/MUCVoice/docs)にも保存します。出典は`NOTICE.TXT` / `LICENSES/`へ。
+ZIPの`README.TXT`・`QUICK.TXT`・`KEYBOARD.txt`・`PRESETS.TXT`・`TFI.txt`・`MUCIO.txt`・`VGMIO.txt`・`USABILITY.txt`が原本です。出典は`NOTICE.TXT` / `LICENSES/`へ。
 
 試聴は単音でFMはMAKOTO、SCCは検出カートリッジを使います。他の音楽と同時実行しないでください。プレビューはバンク/Undoを保持しますがEnter読込みはDAT全体を置換します。

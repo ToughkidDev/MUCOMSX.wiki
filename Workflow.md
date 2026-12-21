@@ -2,8 +2,7 @@
 
 ## Current release
 
-[22 November 2026 toolchain guide](Release-Update-261122) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
-
+[v1.6.0-Stable release notes](Release-Update-261221) · [Downloads](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
 
 🇰🇷 [한국어](Workflow-ko) · 🇯🇵 [日本語](Workflow-ja) · ⬅ [Home](Home)
 
@@ -35,7 +34,7 @@ flowchart LR
 
 MUCVOICE has been removed from the toolchain. Edit FM voices, SCC waves and PCM banks (including building a PCM bank from WAV files) in [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/) in a web browser, then copy the saved files to the MSX. MML editing on the MSX remains MUCEDIT’s job. See the [MUCPlayground user's guide](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=en#banks); save PCM as a BIN bank, because the MSX compiler does not convert WAVs from `#@pcm`.
 
-File managers such as MM (Multi Mente) start the tools directly: put `.MUB<Tab>MUBPLAY $C` and `.MUC<Tab>MUCPLAY $C` in `MMRET.DAT`, and RETURN on a `.MUC` or `.MUB` plays it and MM comes back afterwards. The launcher `MUCOMSXE.COM` is no longer needed and was removed on 2026-11-19. MUCScope and MUBScope started from MM open their file browser. MUC2MUB, MUCPLAY and MUBPLAY run on an MSX1 too; MUCEDIT and MUCVIEW need an MSX2 or later. MUCVIEW (added on 2026-11-21) is a read-only MUC viewer that compiles, plays and exports through MUCPLAY from its F1 menu; to open a `.MUC` in the viewer from MM instead of playing it, use `.MUC<Tab>MUCVIEW $C` ([manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCView/MUCViewE.md)).
+File managers such as MM (Multi Mente) start the tools directly: put `.MUB<Tab>MUBPLAY $C` and `.MUC<Tab>MUCPLAY $C` in `MMRET.DAT`, and RETURN on a `.MUC` or `.MUB` plays it and MM comes back afterwards. The launcher `MUCOMSXE.COM` is no longer needed and was removed on 2026-11-19. MUCScope and MUBScope started from MM open their file browser. MUC2MUB, MUCPLAY and MUBPLAY run on an MSX1 too; MUCEDIT, MUCVIEW and both Scope players need an MSX2 or later. MUCVIEW (added on 2026-11-21) is a read-only MUC viewer that compiles, plays and exports through MUCPLAY from its F1 menu; to open a `.MUC` in the viewer from MM instead of playing it, use `.MUC<Tab>MUCVIEW $C` ([manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCView/MUCViewE.md)).
 
 ---
 
@@ -105,7 +104,7 @@ Rename on the PC, before you copy, and fix the tag to match.
 
 ### Keep the tags in the header
 
-`#voice` and `#pcm` are only honoured in the run of header lines at the very top of the file. Put a comment or a blank-ish line above them and they are read as tags outside the header and ignored — with a warning, but the song still compiles, just without your voices.
+Place `#voice`, `#sccvoice` and `#pcm` in the initial header before any other text or blank lines. Tags outside the header may be ignored with a warning. If K contains a note, include `#pcm`. A tag without a bank name selects `MUCOMPCM.BIN`.
 
 ### Don't let the transfer touch the text
 
@@ -115,7 +114,19 @@ Line endings and character encoding both matter if you plan to compare a build b
 
 ## Step 5 — Work on the MSX
 
-From here the MSX is self-sufficient. In the song's folder:
+### DOS on MSX1 or later
+
+In the `MUCs` sample folder containing `BOS010.MUC`, try the following commands. Use a writable copy of the folder to protect any MUB you have already made.
+
+```dos
+MUCPLAY BOS010.MUC
+MUC2MUB BOS010.MUC /P
+MUBPLAY BOS010.MUB
+```
+
+`/P` embeds the PCM bank. Without it, keep the tagged PCM file alongside the MUB. To try a song without Makoto, use the [internal PSG example](MSX-Targets).
+
+### Editing or viewing on MSX2 or later
 
 ```text
 MUCEDIT SONG.MUC
@@ -123,7 +134,9 @@ MUCEDIT SONG.MUC
 
 Then, inside the editor: <kbd>F1</kbd> <kbd>2</kbd> to compile → read the result → <kbd>F1</kbd> <kbd>3</kbd> to play. <kbd>Ctrl</kbd>+<kbd>S</kbd> saves when you like what you hear.
 
-You do **not** need to save before compiling — the editor compiles the buffer in memory. But saving and compiling are different actions, and so is playing; see the [MUCEdit manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEdit.md) if that distinction is new.
+For read-only access, run `MUCVIEW SONG.MUC`. Both programs call MUCPLAY. Use `F1 → 2` to compile, `F1 → 3` to play and `F1 → 4` to export a MUB. Answer `Y` to include the PCM bank. Update `MUCPLAY.COM` and `MUCPLAY.MXR` together even if you keep your v1.5.3 editor and viewer.
+
+You do **not** need to save before compiling — the editor compiles the buffer in memory. But saving and compiling are different actions, and so is playing; see the [MUCEdit manual](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEditE.md) if that distinction is new.
 
 For a whole album at once, `MUC2MUB` converts one `.MUC` per run from a DOS batch file, with no session and no playback — and it accepts sources up to 64 KiB, where the editor holds up to 60,000 bytes after newline normalization.
 
@@ -150,7 +163,18 @@ The last row catches everyone once. Edit, press play, hear the old version, conc
 | Symptom | Usually |
 |---|---|
 | FM parts sound wrong, no error | Wrong `VOICE.DAT` picked up — check the working directory, and the 8.3 name |
-| `Warning: PCM file not found` | The `#pcm` name doesn't match the real DOS filename, or the tag is outside the header |
-| Song plays but a part is missing | That channel's line is malformed — check the channel letter is uppercase, at column 1, followed by a space or tab |
+| `19 PCM file in #pcm tag not found` | Check the current directory and the bank name. A bare `#pcm` looks for `MUCOMPCM.BIN`. |
+| `20 K part needs a #pcm tag` | K has a note. Put `#pcm` in the header. |
+| Song plays but a part is missing | Check for a missing-chip warning, then check that the uppercase part starts in column 1 followed by a space or tab. Leading whitespace disables the music row. |
 | A MUB needs its PCM bank | Keep the tagged bank beside the MUB, or embed it with `MUC2MUB SONG.MUC /P`. |
 | Edits don't take effect | Compiled? And if you edited on the PC, did you re-copy the `.MUC`? |
+
+**MUB save errors** (MUC2MUB and MUCPLAY `/MUB`) — The compiler still writes and closes a temporary file, backs up the old MUB, then installs the new one. For each error below, both return DOS status 1. Before retrying, keep separate copies of the MUB and any remaining `M2MTEMP.$$$` and `M2MBACK.$$$` files.
+
+| Message | What failed and what remains |
+|---|---|
+| `Cannot close output file` | The temporary file could not be closed. The old MUB has yet to be replaced. |
+| `Cannot rename output file` | The old file could not be renamed as a backup or the new one could not take its final name. If restoration also failed, the original remains in `M2MBACK.$$$`. |
+| `Cannot delete backup file` | The new MUB already has its final name. The backup of the old file remains. |
+
+**Sunrise IDE** — The Nextor 2.0.1 kernel may reject renames during batch execution. We recommend the tested 2.1.4 kernel for batch conversion. On 2.0.1, let the batch finish and run the command directly at the DOS prompt.

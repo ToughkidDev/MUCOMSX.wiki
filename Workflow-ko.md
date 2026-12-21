@@ -2,8 +2,7 @@
 
 ## 현재 배포본
 
-[2026년 11월 22일 툴체인 사용 안내](Release-Update-261122-ko) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
-
+[v1.6.0-Stable 변경 사항](Release-Update-261221-ko) · [다운로드](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
 
 🇺🇸 [English](Workflow) · 🇯🇵 [日本語](Workflow-ja) · ⬅ [홈](Home-ko)
 
@@ -35,7 +34,7 @@ flowchart LR
 
 MUCVOICE는 툴체인에서 빠졌습니다. FM 음색, SCC 파형, PCM 뱅크(WAV에서 PCM 뱅크 만들기 포함)는 웹 브라우저의 [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)에서 편집하고, 저장한 파일을 MSX로 복사하세요. MSX에서의 MML 편집은 MUCEDIT가 맡습니다. [MUCPlayground 사용 설명서](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ko#banks)를 참고하고, MSX 컴파일러는 `#@pcm`의 WAV 변환을 하지 않으므로 PCM은 BIN 뱅크로 저장하세요.
 
-MM(Multi Mente) 같은 파일 관리자에서는 도구를 바로 실행합니다. `MMRET.DAT`에 `.MUB<탭>MUBPLAY $C`, `.MUC<탭>MUCPLAY $C`를 넣으면 `.MUC`·`.MUB`에서 RETURN을 눌러 연주하고, 끝나면 MM으로 돌아옵니다. 실행기 `MUCOMSXE.COM`은 필요하지 않아 2026-11-19에 뺐습니다. MM에서 MUCScope·MUBScope를 실행하면 파일 브라우저로 시작합니다. MUC2MUB·MUCPLAY·MUBPLAY는 MSX1에서도 동작하고, MUCEDIT와 MUCVIEW는 MSX2 이상이 필요합니다. MUCVIEW(2026-11-21 추가)는 MUC를 읽기 전용으로 열고 F1 메뉴에서 MUCPLAY를 불러 컴파일·연주·MUB 내보내기를 하는 뷰어입니다. MM에서 `.MUC`를 바로 연주하지 않고 뷰어로 열려면 `.MUC<탭>MUCVIEW $C`를 씁니다([설명서](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCView/MUCView.md)).
+MM(Multi Mente) 같은 파일 관리자에서는 도구를 바로 실행합니다. `MMRET.DAT`에 `.MUB<탭>MUBPLAY $C`, `.MUC<탭>MUCPLAY $C`를 넣으면 `.MUC`·`.MUB`에서 RETURN을 눌러 연주하고, 끝나면 MM으로 돌아옵니다. 실행기 `MUCOMSXE.COM`은 필요하지 않아 2026-11-19에 뺐습니다. MM에서 MUCScope·MUBScope를 실행하면 파일 브라우저로 시작합니다. MUC2MUB·MUCPLAY·MUBPLAY는 MSX1에서도 동작하고, MUCEDIT·MUCVIEW와 두 스코프는 MSX2 이상이 필요합니다. MUCVIEW(2026-11-21 추가)는 MUC를 읽기 전용으로 열고 F1 메뉴에서 MUCPLAY를 불러 컴파일·연주·MUB 내보내기를 하는 뷰어입니다. MM에서 `.MUC`를 바로 연주하지 않고 뷰어로 열려면 `.MUC<탭>MUCVIEW $C`를 씁니다([설명서](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCView/MUCView.md)).
 
 ---
 
@@ -105,7 +104,7 @@ SD 카드든 DirAsDisk든 플로피 이미지든, 곡을 조용히 망가뜨리�
 
 ### 태그는 헤더 안에
 
-`#voice`와 `#pcm`은 파일 맨 위 헤더 행들이 이어지는 구간에서만 인정됩니다. 그 위에 주석이나 공백만 있는 행을 하나 넣으면 헤더 밖의 태그로 읽혀 무시됩니다. 경고는 나오지만 곡은 그대로 컴파일되고, 음색만 빠집니다.
+`#voice`·`#sccvoice`·`#pcm`은 파일 맨 위의 헤더에 연속해서 적으세요. 빈 줄이나 다른 내용 뒤로 밀린 태그는 경고와 함께 무시될 수 있습니다. K 파트에 음표가 있으면 `#pcm`이 필요합니다. 파일명 없이 `#pcm`만 쓰면 `MUCOMPCM.BIN`을 사용합니다.
 
 ### 전송이 텍스트를 건드리지 않게
 
@@ -115,13 +114,27 @@ SD 카드든 DirAsDisk든 플로피 이미지든, 곡을 조용히 망가뜨리�
 
 ## 5단계 — MSX에서 작업
 
-여기서부터 MSX는 자급자족합니다. 곡 폴더에서:
+### MSX1 이상에서 DOS로 실행
+
+`MUCs` 아래 `BOS010.MUC`가 있는 폴더에서 다음 명령을 실행하세요. 기존 MUB를 보존하려면 쓰기 가능한 폴더에 복사해 시험하세요.
+
+```dos
+MUCPLAY BOS010.MUC
+MUC2MUB BOS010.MUC /P
+MUBPLAY BOS010.MUB
+```
+
+`/P`는 PCM 뱅크를 MUB에 포함합니다. 생략하면 태그에 지정한 PCM 파일을 MUB와 같은 폴더에 두세요. Makoto 없이 들으려면 [내장 PSG 예제](MSX-Targets-ko)를 사용하세요.
+
+### MSX2 이상에서 편집 또는 열람
 
 ```text
 MUCEDIT SONG.MUC
 ```
 
 에디터 안에서 <kbd>F1</kbd> <kbd>2</kbd>로 컴파일 → 결과 확인 → <kbd>F1</kbd> <kbd>3</kbd>으로 연주. 마음에 들면 <kbd>Ctrl</kbd>+<kbd>S</kbd>로 저장합니다.
+
+읽기 전용으로 열려면 `MUCVIEW SONG.MUC`를 실행하세요. 두 프로그램 모두 MUCPLAY를 호출합니다. `F1 → 2`로 컴파일하고 `F1 → 3`으로 연주한 뒤 `F1 → 4`로 MUB를 내보냅니다. PCM 뱅크를 포함하려면 `Y`를 누르세요. v1.5.3의 에디터와 뷰어를 그대로 써도 `MUCPLAY.COM`과 `MUCPLAY.MXR`은 함께 교체하세요.
 
 컴파일 전에 저장할 필요는 **없습니다.** 에디터는 메모리의 버퍼를 컴파일합니다. 다만 저장과 컴파일은 다른 동작이고, 연주도 또 다른 동작입니다. 이 구분이 낯설다면 [MUCEdit 설명서](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEdit.md)를 보십시오.
 
@@ -150,9 +163,20 @@ MUCEDIT SONG.MUC
 | 증상 | 대개는 |
 |---|---|
 | 오류는 없는데 FM 파트 소리가 이상함 | 엉뚱한 `VOICE.DAT`를 집어옴 — 작업 디렉터리와 8.3 이름 확인 |
-| `Warning: PCM file not found` | `#pcm` 이름이 실제 DOS 파일명과 다르거나, 태그가 헤더 밖에 있음 |
-| 곡은 나오는데 한 파트가 빠짐 | 그 채널 행이 잘못됨 — 채널 문자가 대문자인지, 1열인지, 뒤에 공백이나 탭이 있는지 확인 |
+| `19 PCM file in #pcm tag not found` | 현재 폴더와 뱅크 이름을 확인하세요. 이름 없는 `#pcm`은 `MUCOMPCM.BIN`을 찾습니다. |
+| `20 K part needs a #pcm tag` | K 파트에 음표가 있습니다. 헤더에 `#pcm`을 추가하세요. |
+| 곡은 나오는데 한 파트가 빠짐 | 음원 미검출 경고를 확인하세요. 대문자 파트명은 1열에서 시작하고 그 뒤를 공백이나 탭으로 구분합니다. 행 앞에 공백이 있으면 그 행을 연주하지 않습니다. |
 | MUB에서 PCM을 들을 수 없음 | 태그에 지정한 뱅크를 MUB 옆에 두거나 `MUC2MUB SONG.MUC /P`로 포함하세요. |
 | 수정이 반영되지 않음 | 컴파일했는지, 그리고 PC에서 고쳤다면 `.MUC`를 다시 복사했는지 |
 
 **문제 해결** 페이지에서 제대로 다룰 예정입니다. 올라오기 전까지는 [MUCEdit 설명서](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEdit.md)의 오류·경고 레퍼런스를 참고하십시오.
+
+**MUB 저장 오류** (MUC2MUB·MUCPLAY `/MUB`) — 임시 파일을 먼저 쓰고 닫은 뒤 기존 MUB를 백업하고 새 파일을 설치하는 순서를 유지합니다. 아래 세 오류 중 하나가 발생하면 두 프로그램 모두 DOS 종료 코드 1을 반환합니다. 다시 시도하기 전에 기존 MUB와 남은 `M2MTEMP.$$$`·`M2MBACK.$$$`를 따로 보관하세요.
+
+| 메시지 | 실패한 단계와 파일 상태 |
+|---|---|
+| `Cannot close output file` | 임시 파일을 닫지 못했습니다. 기존 MUB를 교체하기 전입니다. |
+| `Cannot rename output file` | 기존 파일을 백업 이름으로 바꾸거나 새 파일에 최종 이름을 붙이지 못했습니다. 복원까지 실패했다면 `M2MBACK.$$$`에 원본이 남습니다. |
+| `Cannot delete backup file` | 새 MUB는 이미 최종 이름으로 저장됐고 이전 파일의 백업만 남았습니다. |
+
+**Sunrise IDE** — Nextor 2.0.1 커널은 배치 실행 중 이름 변경을 거부할 수 있습니다. 일괄 변환에는 검증한 2.1.4를 권장합니다. 2.0.1에서는 배치가 끝난 뒤 DOS 프롬프트에서 직접 실행하세요.

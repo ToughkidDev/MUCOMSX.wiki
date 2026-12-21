@@ -2,14 +2,13 @@
 
 ## Current release
 
-**[v1.5.3-Stable release notes](Release-Update-261212)** · 12 December 2026 · [previous: v1.5.1-Stable](Release-Update-261201)
+**[v1.6.0-Stable release notes](Release-Update-261221)** · 21 December 2026 · [v1.5.3-Stable](Release-Update-261212)
 
-[22 November 2026 toolchain guide](Release-Update-261122) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
-
+[Downloads](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
 
 **MUCOM88 for MSX — composing guide**
 
-The [repository manuals](https://github.com/ToughkidDev/MUCOMSX#-documentation--%EB%AC%B8%EC%84%9C--%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88) tell you how to *drive the tools*: which key compiles, what an error code means, how a session works. This wiki is about *writing the music* — MML technique, and how to bring FM voices and PCM banks made on a PC over to the MSX.
+The [repository manuals](https://github.com/ToughkidDev/MUCOMSX) tell you how to *drive the tools*: which key compiles, what an error code means, how a session works. This wiki is about *writing the music* — MML technique, and how to bring FM voices and PCM banks made on a PC over to the MSX.
 
 🇰🇷 [한국어](Home-ko) · 🇯🇵 [日本語](Home-ja)
 
@@ -32,17 +31,18 @@ The assets cross once, as plain files. After that the MSX side is self-sufficien
 
 ```mermaid
 flowchart LR
-  subgraph PC["PC / Windows"]
-    T["FmToneEditor"]
-    W["WAV samples"]
+  subgraph PC["PC"]
+    T["MUCPlayground"]
+    W["WAV"]
   end
   subgraph MSX["MSX"]
     S["SONG.MUC"]
     O["SONG.MUB"]
     S -- "compile — MUCPLAY / MUC2MUB" --> O
   end
-  T -- "VOICE.DAT" --> S
-  W -- "MUCOMPCM.BIN" --> S
+  T -- "VOICE.DAT / SCCVOICE.DAT" --> S
+  W --> T
+  T -- "MUCOMPCM.BIN" --> S
 ```
 
 See **[Workflow](Workflow)** for the whole path, step by step.
@@ -59,13 +59,16 @@ See **[Workflow](Workflow)** for the whole path, step by step.
 | **[SSG extension](SSG-Extend)** | `#SSGExtend`, `@I`, `@W`, `pe` and `#PCMInvert` |
 | **[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)** | FM voice, SCC wave and PCM-bank editing in the browser (replaces MUCVOICE) |
 | **[Limits and specs](Limits-and-Specs)** | Source, editor, page, DATA and memory limits |
-| **[Update guide](Release-Update-261013)** | Changes since v0.81, compatibility and safe updating |
+| [MUCScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCScope/MUCScope_User_Guide_EN.md) · [MUBScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUBScope/MUBScope_User_Guide_EN.md) | MSX2 or later. Standard Z80 shows the file browser. Z80B, R800 and OCM support the full display. |
+| **[v1.6.0-Stable release notes](Release-Update-261221)** | Installation, score recompilation and playback changes |
 
 ---
 
 ## Before you start
 
-You need a working MSX side first. The [repository README](https://github.com/ToughkidDev/MUCOMSX) covers the requirements — MSX1 or later (MUCEDIT and MUCVIEW: MSX2 or later), MSX-DOS2 or Nextor, at least 512 KiB mapper RAM with sufficient free segments, and a MAKOTO (YM2608) cartridge for playback.
+Use MSX-DOS 2 or Nextor with at least 512 KiB of mapper RAM and enough free segments. MUC2MUB, MUCPLAY and MUBPLAY run on MSX1 or later. MUCEDIT, MUCVIEW and both Scope players require **MSX2 or later**.
+
+MUCPLAY and MUBPLAY can play internal PSG parts without Makoto. If a chip is missing, the players show a warning and continue with the parts they can play. See [native MSX targets](MSX-Targets) for routing.
 
 Edit FM voices, SCC waves and PCM banks in [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/) (MUCVOICE is no longer included in the toolchain ZIP). **MUCOM88 Windows** from [ONION software](https://onitama.tv/mucom88/) and its PC FM editor remain an option.
 

@@ -1,6 +1,6 @@
 # MSX-MUSIC・内蔵PSGへの互換出力
 
-[v1.5.3-Stable の変更点](Release-Update-261212-ja)
+[v1.6.0-Stable の変更点](Release-Update-261221-ja)
 
 PSG・SCC・OPLLの行で使うMSXチップ拡張コマンドはパック形式 `msPb0103–010A` にコンパイルされます。[MSXチップ拡張コマンド](https://github.com/ToughkidDev/MUCOMSX/blob/main/MucoMSXExtension/readme.ja.md).
 
@@ -39,15 +39,31 @@ FM音色は2オペレータ向け特徴に縮約し、15個のROMプリセット
 非対応レジスタ、ハードウェアLFO、SSG-EG、音程範囲超過等は変換警告の対象です。
 `y`はOPNAレジスタの意味であり、OPLLレジスタへの直接アクセスではありません。
 
-4ツールの通常操作で使用でき、追加CLI指定は不要です。現在の再生にはMAKOTOと
-MSX-MUSICが必要です（PSGだけのMSXパートでも同じ）。対応Panasonicは高速Z80、
-turbo RはR800を使用し、終了時に元へ戻します。`/N`は呼び出し時のCPUを維持します。
-コンパイルは自動CPU切替の対象外です。
-ただしOne Chip MSX（OCM）では4ツールとも`/N`の有無にかかわらず、カートリッジスロットの
+パートの接頭辞で出力先を選べます。追加のCLI指定は不要です。
+
+## 音源が見つからない場合
+
+内蔵PSGだけで試すには、次の行を1桁目から書いて`PSG.MUC`として保存し、`MUCPLAY PSG.MUC`を実行してください。MakotoもMSX-MUSICも使わずに演奏できます。
+
+```text
+MSXD @0 v12 t180 o5 l8 cdefgab>c
+```
+
+複数の音源を使う曲では、見つからない音源のパートもコマンドと長さを処理します。必要な音源が一つもなければ無音で進みます。`#SSGExtend On`のD・E・Fについては[SSG拡張](SSG-Extend-ja)をご覧ください。
+
+- **警告の見方** — MUCPLAY・MUBPLAYは開始時にMakotoがないと `Makoto (OPNA) not detected.` と表示します。曲が初めてOPLLやSCCを使う際に該当する音源がないと、`MSX-MUSIC (OPLL) not detected.` または `SCC/SCC+ not detected.` と表示します。スコープは曲に必要な音源のうち、検出できなかったものだけを `NOT DETECTED OPLL SCC` のように曲名の前に表示します。確認のキー入力は不要です。
+
+## CPUの選択
+
+対応Panasonic機は高速Z80、turbo RはR800を使用し、終了時に元へ戻します。`/N`は呼び出し時のCPUを維持します。
+MUC2MUB もコンパイル中は対応する Panasonic MSX2+ で 5.37 MHz、turbo R で R800 を使い、終了時に元の速度に戻します。
+ただしOne Chip MSX（OCM）では5ツールとも`/N`の有無にかかわらず、カートリッジスロットの
 クロックを3.58MHzに合わせてからCPUを8.06MHzに上げ（MUC2MUBはコンパイル中、
 MUCEDITはエディター実行中）、終了・エラー・中断時に元の速度とスロットクロックへ戻します。
 
-MSXパート使用曲はMUCOMSX専用`msPb0100`、拡張子は`.MUB`です。
+## ファイル形式と制限
+
+MSX-MUSICと内蔵PSGの基本互換形式はMUCOMSX専用`msPb0100`、拡張子は`.MUB`です。
 通常のMUB8/muPbの意味は変わりません。他のMUBプレイヤーでの互換性を仮定しないでください。
 ツールチェーンのVGM出力は2026-10-30に削除しました。VGMが必要ならMUCPlaygroundの保存（.vgm）を使ってください。
 
@@ -83,12 +99,11 @@ SCCE @4 o5 v10 l8 rcrc rcrc
 
 SCC+は5波形が独立しています。通常SCCも5音程を演奏できますが、**SCCD/SCCEの波形RAMは共有**され、最後に書いた波形が両方に適用されます。異なる5波形の同時演奏にはSCC+が必要です。
 
-MUC2MUBの変換、MUCPLAY/MUCEDITのコンパイル・再生・MUB出力、MUBPLAYの再生に対応します。波形をMUBに含むため再生時のDATは不要です。下記のインライン定義を使えば再コンパイル時もDATは不要です。
+MUC2MUBの変換、MUCPLAY/MUCEDIT/MUCVIEWのコンパイル・再生・MUB出力、MUBPLAYの再生に対応します。波形をMUBに含むため再生時のDATは不要です。下記のインライン定義を使えば再コンパイル時もDATは不要です。
 
 SCC専用楽譜は**msPb0102**のMUBを生成します。同じ配布版のCOMとMXRを一緒に導入してください。旧msPb0100/0101専用プレイヤーや未更新の外部プレイヤーとの互換性は前提にできません。既存楽譜の形式は維持します。
 
 最小512KiBマッパー、MUC入力65,536バイト、MUCEDIT文書60,000バイト、音楽DATA98,304バイトの上限を維持します。SCWD波形キャッシュは必要時に別バンクを確保し、拡張コード用16KiBバンクと分離します。SCCページ状態は既存ネイティブグループに16KiBバンク1個を追加使用します。DOSや常駐ソフトで空き容量は変わるため、不足時は他のセッションを解放してください。
-
 
 ## MUC内でSCC波形を直接定義
 

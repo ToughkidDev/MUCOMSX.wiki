@@ -1,10 +1,10 @@
 # MUCVOICE v0.5beta — MSX 음색 에디터
 
-> 구버전 MUCVOICE 설명서입니다. 11월 툴체인에서는 MUCPlayground에서 음색과 PCM을 편집합니다. [2026년 11월 22일 툴체인 사용 안내](Release-Update-261122-ko)
+> MUCVOICE 구버전 설명서입니다. v1.6.0-Stable의 FM 음색·SCC 파형·PCM 뱅크 편집은 다음 안내를 참고하세요. [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ko#banks) · [v1.6.0-Stable 변경 사항](Release-Update-261221-ko)
 
 [English](MUCVOICE) · [日本語](MUCVOICE-ja)
 
-MUCVOICE v0.5beta는 기존 네 도구와 같은 툴체인 ZIP에 들어 있습니다. 실행파일 ZIP의 `MUCVOICE/START.MD`에서 빠른 안내를, 별도 문서 ZIP에서 전체 다국어 설명서를 읽을 수 있습니다. 추가 기능과 업데이트 방법은 [릴리즈 안내](Release-Update-261013-ko)를 함께 읽어 주세요.
+당시 툴체인 ZIP에는 MUCVOICE v0.5beta와 기존 네 도구가 함께 들어 있었습니다. 실행파일 ZIP의 `MUCVOICE/START.MD`에서 빠른 안내를, 별도 문서 ZIP에서 전체 다국어 설명서를 읽을 수 있습니다. 추가 기능과 업데이트 방법은 [릴리즈 안내](Release-Update-261013-ko)를 함께 읽어 주세요.
 
 MUCVOICE는 MSX-DOS2/Nextor의 Screen 2에서 YM2608 FM과 SCC/SCC+ 음색을 편집하는 Z80 프로그램입니다. 512KiB 매퍼 RAM 환경을 권장합니다. FM 미리 듣기는 MAKOTO, SCC 미리 듣기는 SCC/SCC+ 카트리지가 필요합니다. `MUCVOICE /TEXT`로 숫자형 콘솔 화면을 사용할 수 있습니다.
 
@@ -35,6 +35,6 @@ DAT 뱅크, TFI FM 음색, MUC 안의 FM/SCC 음색 정의, VGM의 YM2608 FM 및
 
 ## 자세한 설명서
 
-ZIP의 `README.TXT`, `QUICK.TXT`, `KEYBOARD.txt`, `PRESETS.TXT`, `TFI.txt`, `MUCIO.txt`, `VGMIO.txt`, `USABILITY.txt`가 프로젝트 원본 설명서입니다. 같은 내용을 [파일별 문서](https://github.com/ToughkidDev/MUCOMSX/tree/main/MUCVoice/docs)에서도 보관합니다. 출처·라이선스는 `NOTICE.TXT`, `LICENSES/`에 있습니다.
+ZIP의 `README.TXT`, `QUICK.TXT`, `KEYBOARD.txt`, `PRESETS.TXT`, `TFI.txt`, `MUCIO.txt`, `VGMIO.txt`, `USABILITY.txt`가 프로젝트 원본 설명서입니다. 출처·라이선스는 `NOTICE.TXT`, `LICENSES/`에 있습니다.
 
 음색 미리 듣기는 단음이며 FM은 MAKOTO, SCC는 탐색한 SCC/SCC+를 사용합니다. 다른 음악과 동시에 실행하지 마세요. 미리 보기는 뱅크와 Undo를 바꾸지 않지만 Enter로 파일을 읽으면 해당 DAT 뱅크 전체를 교체합니다.

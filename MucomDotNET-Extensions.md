@@ -2,9 +2,25 @@
 
 > A–K’s 110-page descriptions concern OPNA parts. See [MSX targets](MSX-Targets) for native parts, msPb formats and native page limits.
 
-Updated 2026-11-22. This guide covers the implemented extensions for one MAKOTO YM2608, not every mucomDotNET chip or file layout. See [updates and compatibility](https://github.com/ToughkidDev/MUCOMSX/blob/main/shared/docs/RELEASE_NOTES.md). The detailed Korean guide contains additional explanations: [한국어](MucomDotNET-Extensions-ko).
+Updated 2026-12-21. This guide covers the implemented extensions for one MAKOTO YM2608, not every mucomDotNET chip or file layout. See [updates and compatibility](https://github.com/ToughkidDev/MUCOMSX/blob/main/shared/docs/RELEASE_NOTES.md). The detailed Korean guide contains additional explanations: [한국어](MucomDotNET-Extensions-ko).
 
-See the [update and compatibility guide](Release-Update-261013). This version supports MSX-MUSIC/PSG, playback acceleration with /N, SCC/SCC+ SSG and PCMInvert. Older MUB players may not support msPb0101.
+[v1.6.0-Stable release notes](Release-Update-261221) · Older players may not read msPb0101 files.
+
+## Shuffle and ties in v1.6
+
+**Shuffle and note lengths** (MUC2MUB, MUCPLAY and MUCScope) — The alternating adjustment now includes same-pitch ties with `&` and length extensions with `^`. A braced portamento takes one adjustment after its duration is known. Rests leave the next sign unchanged. Each example starts with `C96 l16 s1`. The numbers are note lengths in ticks.
+
+| Score | v1.5.3-Stable | v1.6 |
+|---|---|---|
+| `{f8g} d+` | 12, 7 | 13, 5 |
+| `c&c d c` | 13, 5, 7 | 12, 7, 5 |
+| `c8^8 d c` | 25, 5, 7 | 24, 7, 5 |
+
+**Shuffle range check** — In `C96 l32 s3 c d` the second note would last zero ticks. Zero marks the end of a part in a MUB, so the compiler reports error 1. Reducing the shuffle to `s2` gives 5 and 1 ticks. Negative shuffle such as `s-1` still works when the resulting durations are in range.
+
+**Ties after portamento** — Even without shuffle, the final `f` of `c {f8f+}& f` could extend the earlier `c`. A combined length of 128 ticks or more could drop both the preceding note and the slide. The fix moves 12 ticks from the preceding note to the slide in parts B, E and H of *Black Bird* “05 Violence Energy”. It restores the missing 48-tick note and slide in parts B, F and H of “08 Danbai”.
+
+Recompile the original MUC to apply these changes. Playing an older MUB keeps its encoded note lengths.
 
 ## Capacity and format
 
@@ -61,7 +77,7 @@ For example, **100 *1 **0 *1 calls defined macro 101 and then macro 1. This shif
 | vm3 vN4,N3,N2,N1 | Carrier volumes in operator order 4,3,2,1; each 0–127 |
 | KDd1,d2,d3,d4 | Key-on delays in ticks, operator order 1,2,3,4 |
 | MTmask,baseTL | Apply LFO to FM TL; mask 0–15, TL 0–127 |
-| @start,end,speed[,reset] | FM voice morphing; voices 0–255, speed 1–255 ticks, reset 0/1, default 1 |
+| @start,end,speed[,reset] | FM voice morphing, voices 0–254, speed 1–255 ticks, reset 0/1, default 1 |
 
 vm3 accepts two or three operands as well as one or four. Omitted trailing operands use the reference sentinel, not zero fill or copies of the first value. Give all four for explicit control. #CarrierCorrection Yes/No controls original carrier TL correction; V and relative volume also affect the result.
 

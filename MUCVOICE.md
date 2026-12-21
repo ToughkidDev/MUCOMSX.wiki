@@ -1,10 +1,10 @@
 # MUCVOICE v0.5beta — MSX voice editor
 
-> Legacy MUCVOICE manual. Use MUCPlayground for voice and PCM editing with the November toolchain. [22 November 2026 toolchain guide](Release-Update-261122)
+> Archived MUCVOICE manual. For v1.6.0-Stable, edit FM voices, SCC waves and PCM banks in [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=en#banks) · [v1.6.0-Stable release notes](Release-Update-261221)
 
 [한국어](MUCVOICE-ko) · [日本語](MUCVOICE-ja)
 
-MUCVOICE v0.5beta is included in the toolchain ZIP with MUCEDIT, MUCPLAY, MUC2MUB and MUBPLAY. Open `MUCVOICE/START.MD` for quick help, or the companion documentation ZIP for complete multilingual manuals. Read [release changes](Release-Update-261013).
+The archived toolchain ZIP included MUCVOICE v0.5beta with MUCEDIT, MUCPLAY, MUC2MUB and MUBPLAY. Open `MUCVOICE/START.MD` for quick help, or the companion documentation ZIP for complete multilingual manuals. Read [release changes](Release-Update-261013).
 
 MUCVOICE edits YM2608 FM and SCC/SCC+ voices in MSX-DOS2/Nextor Screen 2. A 512KiB mapper environment is recommended. FM audition requires MAKOTO; SCC audition needs an SCC/SCC+ cartridge. `MUCVOICE /TEXT` selects the numeric console interface.
 
@@ -35,6 +35,6 @@ The 12 FM / 32 SCC factory presets are original synthesis definitions. Check the
 
 ## Detailed manuals
 
-The ZIP contains project-original `README.TXT`, `QUICK.TXT`, `KEYBOARD.txt`, `PRESETS.TXT`, `TFI.txt`, `MUCIO.txt`, `VGMIO.txt`, `USABILITY.txt`; see also [individual documents](https://github.com/ToughkidDev/MUCOMSX/tree/main/MUCVoice/docs). Attribution is in `NOTICE.TXT` / `LICENSES/`.
+The archived ZIP contains project-original `README.TXT`, `QUICK.TXT`, `KEYBOARD.txt`, `PRESETS.TXT`, `TFI.txt`, `MUCIO.txt`, `VGMIO.txt`, `USABILITY.txt`. Attribution is in `NOTICE.TXT` / `LICENSES/`.
 
 Audition is monophonic: FM uses MAKOTO, SCC uses the detected SCC/SCC+ cartridge. Do not run it alongside other music. Preview preserves banks and Undo, but loading with Enter replaces the entire DAT bank.

@@ -2,8 +2,7 @@
 
 ## 現行版
 
-[2026年11月22日版ツールチェーンの使い方](Release-Update-261122-ja) · コンパイルした音楽DATAの上限は96 KiB（98,304バイト）です。タグやPCMを含むMUBファイルはこれより大きくなることがあります。 [仕様](Limits-and-Specs)
-
+[v1.6.0-Stable の変更点](Release-Update-261221-ja) · [ダウンロード](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · コンパイルした音楽DATAの上限は96 KiB（98,304バイト）です。タグやPCMを含むMUBファイルはこれより大きくなることがあります。 [仕様](Limits-and-Specs)
 
 🇺🇸 [English](Workflow) · 🇰🇷 [한국어](Workflow-ko) · ⬅ [ホーム](Home-ja)
 
@@ -35,7 +34,7 @@ flowchart LR
 
 MUCVOICEはツールチェーンから削除しました。FM音色、SCC波形、PCMバンク（WAVからのPCMバンク作成を含む）はWebブラウザーの[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)で編集し、保存したファイルをMSXへコピーしてください。MSXでのMML編集はMUCEDITが担当します。[MUCPlaygroundユーザーガイド](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ja#banks)を参照し、MSXのコンパイラは`#@pcm`のWAV変換を行わないため、PCMはBINバンクで保存してください。
 
-MM（Multi Mente）などのファイル管理ソフトからは、ツールを直接起動できます。`MMRET.DAT`に`.MUB<タブ>MUBPLAY $C`と`.MUC<タブ>MUCPLAY $C`を書くと、`.MUC`・`.MUB`でRETURNを押して演奏し、終わるとMMに戻ります。起動ツール`MUCOMSXE.COM`は不要になったため、2026-11-19に外しました。MMからMUCScope・MUBScopeを起動すると、ファイルブラウザーで始まります。MUC2MUB・MUCPLAY・MUBPLAYはMSX1でも動作し、MUCEDITとMUCVIEWはMSX2以上が必要です。MUCVIEW（2026-11-21追加）は、MUCを読み取り専用で開き、F1メニューからMUCPLAYを呼んでコンパイル・演奏・MUB書き出しを行うビューアです。MMで`.MUC`をすぐ演奏せずビューアで開くには、`.MUC<タブ>MUCVIEW $C`を書きます（[説明書](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCView/MUCViewJ.md)）。
+MM（Multi Mente）などのファイル管理ソフトからは、ツールを直接起動できます。`MMRET.DAT`に`.MUB<タブ>MUBPLAY $C`と`.MUC<タブ>MUCPLAY $C`を書くと、`.MUC`・`.MUB`でRETURNを押して演奏し、終わるとMMに戻ります。起動ツール`MUCOMSXE.COM`は不要になったため、2026-11-19に外しました。MMからMUCScope・MUBScopeを起動すると、ファイルブラウザーで始まります。MUC2MUB・MUCPLAY・MUBPLAYはMSX1でも動作し、MUCEDIT、MUCVIEWと両スコープはMSX2以上が必要です。MUCVIEW（2026-11-21追加）は、MUCを読み取り専用で開き、F1メニューからMUCPLAYを呼んでコンパイル・演奏・MUB書き出しを行うビューアです。MMで`.MUC`をすぐ演奏せずビューアで開くには、`.MUC<タブ>MUCVIEW $C`を書きます（[説明書](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCView/MUCViewJ.md)）。
 
 ---
 
@@ -105,7 +104,7 @@ SDカードでもDirAsDiskでもフロッピーイメージでも、曲を静か
 
 ### タグはヘッダの中に
 
-`#voice`と`#pcm`は、ファイル冒頭のヘッダ行が連続する区間でのみ有効です。その上に1行でもコメントや空白だけの行を挟むと、ヘッダ外のタグとして無視されます。警告は出ますが、曲はそのままコンパイルされ、音色だけが抜けます。
+`#voice`、`#sccvoice`、`#pcm`はファイル先頭のヘッダーにまとめて書きます。空行や他の記述を先に置くと、タグが警告付きで無視される場合があります。Kパートに音符があれば`#pcm`が必要です。ファイル名を省くと`MUCOMPCM.BIN`を使います。
 
 ### 転送がテキストに触れないように
 
@@ -115,7 +114,19 @@ SDカードでもDirAsDiskでもフロッピーイメージでも、曲を静か
 
 ## ステップ5 — MSXで作業する
 
-ここから先、MSXは自己完結します。曲のフォルダで:
+### MSX1以降のDOSで実行
+
+`MUCs`の下で`BOS010.MUC`があるフォルダーから次のコマンドを実行します。既存のMUBを残す場合は書き込み可能なフォルダーにコピーして試してください。
+
+```dos
+MUCPLAY BOS010.MUC
+MUC2MUB BOS010.MUC /P
+MUBPLAY BOS010.MUB
+```
+
+`/P`でPCMバンクをMUBに組み込みます。省略するときはタグで指定したPCMファイルをMUBと同じフォルダーに置いてください。Makotoなしで試すには[内蔵PSGの例](MSX-Targets-ja)を使ってください。
+
+### MSX2以降で編集または閲覧
 
 ```text
 MUCEDIT SONG.MUC
@@ -123,7 +134,9 @@ MUCEDIT SONG.MUC
 
 エディタの中で<kbd>F1</kbd> <kbd>2</kbd>でコンパイル → 結果を確認 → <kbd>F1</kbd> <kbd>3</kbd>で再生。気に入ったら<kbd>Ctrl</kbd>+<kbd>S</kbd>で保存します。
 
-コンパイルの前に保存する必要は**ありません**。エディタはメモリ上のバッファをコンパイルします。ただし保存とコンパイルは別の動作であり、再生もまた別です。この区別が初めてなら[MUCEditの説明書](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEdit.md)をご覧ください。
+読み取り専用で開くには`MUCVIEW SONG.MUC`を実行します。両方ともMUCPLAYを呼び出します。`F1 → 2`でコンパイル、`F1 → 3`で演奏、`F1 → 4`でMUBを書き出します。PCMバンクを組み込む場合は`Y`を選びます。v1.5.3のエディターとビューアーを使い続ける場合も`MUCPLAY.COM`と`MUCPLAY.MXR`を一緒に更新してください。
+
+コンパイルの前に保存する必要は**ありません**。エディタはメモリ上のバッファをコンパイルします。ただし保存とコンパイルは別の動作であり、再生もまた別です。この区別が初めてなら[MUCEditの説明書](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEditJ.md)をご覧ください。
 
 アルバムをまとめて処理するなら、`MUC2MUB`がDOSのバッチファイルから1回につき`.MUC`を1つ変換します。セッションも再生もなく、エディタが改行正規化後60,000バイトまで扱うのに対し、**64 KiBまでのソース**を受け付けます。
 
@@ -150,7 +163,18 @@ MUCEDIT SONG.MUC
 | 症状 | たいていは |
 |---|---|
 | エラーは出ないのにFMパートの音がおかしい | 別の`VOICE.DAT`を拾っている — カレントディレクトリと8.3名を確認 |
-| `Warning: PCM file not found` | `#pcm`の名前が実際のDOSファイル名と違う、またはタグがヘッダの外にある |
-| 曲は鳴るが1パート欠ける | そのチャンネル行が不正 — チャンネル文字が大文字か、1桁目か、後ろに空白かタブがあるか確認 |
+| `19 PCM file in #pcm tag not found` | カレントフォルダーとバンク名を確認します。名前のない`#pcm`は`MUCOMPCM.BIN`を探します。 |
+| `20 K part needs a #pcm tag` | Kパートに音符があります。ヘッダーに`#pcm`を追加します。 |
+| 曲は鳴るが1パート欠ける | 音源未検出の警告を確認します。大文字のパート名は1桁目から書き、その後に空白かタブを入れます。行頭に空白があるとその行は演奏されません。 |
 | MUBでPCMが鳴らない | タグで指定したバンクをMUBと同じフォルダーに置くか、`MUC2MUB SONG.MUC /P` で組み込みます。 |
 | 修正が反映されない | コンパイルしたか、そしてPCで直したなら`.MUC`を複製し直したか |
+
+**MUB保存エラー**（MUC2MUB・MUCPLAY `/MUB`）— 一時ファイルを書いて閉じ、旧MUBをバックアップしてから新しいファイルを最終名に変更する手順は同じです。以下の3種類のエラーでは、どちらも DOS に終了コード 1 を返します。再試行する前に、既存のMUBと残っている `M2MTEMP.$$$`・`M2MBACK.$$$` を別の場所に保存してください。
+
+| メッセージ | 失敗した処理とファイルの状態 |
+|---|---|
+| `Cannot close output file` | 一時ファイルを閉じられませんでした。旧MUBを置き換える前の段階です。 |
+| `Cannot rename output file` | 旧ファイルをバックアップ名に変更できないか、新ファイルを最終名に変更できませんでした。復元にも失敗した場合は `M2MBACK.$$$` に元の内容が残ります。 |
+| `Cannot delete backup file` | 新MUBはすでに最終名で保存され、旧ファイルのバックアップが残っています。 |
+
+**Sunrise IDE** — Nextor 2.0.1カーネルでは、バッチ実行中にファイル名の変更を拒否される場合があります。一括変換には動作を確認した2.1.4をお勧めします。2.0.1ではバッチ終了後にDOSプロンプトから直接実行してください。
