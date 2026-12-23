@@ -2,9 +2,11 @@
 
 > A–K’s 110-page descriptions concern OPNA parts. See [MSX targets](MSX-Targets) for native parts, msPb formats and native page limits.
 
-Updated 2026-12-21. This guide covers the implemented extensions for one MAKOTO YM2608, not every mucomDotNET chip or file layout. See [updates and compatibility](https://github.com/ToughkidDev/MUCOMSX/blob/main/shared/docs/RELEASE_NOTES.md). The detailed Korean guide contains additional explanations: [한국어](MucomDotNET-Extensions-ko).
+Updated 2026-12-24. This guide covers the implemented extensions for one MAKOTO YM2608, not every mucomDotNET chip or file layout. See [updates and compatibility](https://github.com/ToughkidDev/MUCOMSX/blob/main/shared/docs/RELEASE_NOTES.md). The detailed Korean guide contains additional explanations: [한국어](MucomDotNET-Extensions-ko).
 
-[v1.6.0-Stable release notes](Release-Update-261221) · Older players may not read msPb0101 files.
+[v1.6.1-Stable release notes](Release-Update-261224) · Older players may not read msPb0101 files.
+
+> **OPNA + MSX** — For mixed OPNA and MSX extension scores, compilation stops with error 18 before saving if DATA reaches 16,384 bytes. Any existing MUB is preserved.
 
 ## Shuffle and ties in v1.6
 

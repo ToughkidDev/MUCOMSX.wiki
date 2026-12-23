@@ -2,9 +2,11 @@
 
 > A–Kの110ページはOPNAパートの説明です。MSXパート・msPb形式・ネイティブ上限は[MSX出力ガイド](MSX-Targets-ja)を参照してください。
 
-更新日 2026-12-21。MAKOTO 1台のYM2608向けに実装した機能を説明します。mucomDotNETの全チップ・全形式への対応ではありません。[更新と互換性](https://github.com/ToughkidDev/MUCOMSX/blob/main/shared/docs/RELEASE_NOTES.md)、追加説明のある[韓国語詳細版](MucomDotNET-Extensions-ko)も参照してください。
+更新日 2026-12-24。MAKOTO 1台のYM2608向けに実装した機能を説明します。mucomDotNETの全チップ・全形式への対応ではありません。[更新と互換性](https://github.com/ToughkidDev/MUCOMSX/blob/main/shared/docs/RELEASE_NOTES.md)、追加説明のある[韓国語詳細版](MucomDotNET-Extensions-ko)も参照してください。
 
-[v1.6.0-Stable の変更点](Release-Update-261221-ja) · 旧プレイヤーではmsPb0101を読み込めない場合があります。
+[v1.6.1-Stable の変更点](Release-Update-261224-ja) · 旧プレイヤーではmsPb0101を読み込めない場合があります。
+
+> **OPNA + MSX** — OPNA と MSX 拡張パートを併用する曲で内部 DATA が 16,384 バイト以上になると、保存前にエラー 18 で停止します。既存の MUB は保持されます。
 
 ## v1.6のシャッフルとタイ
 

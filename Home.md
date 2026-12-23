@@ -2,9 +2,11 @@
 
 ## Current release
 
-**[v1.6.0-Stable release notes](Release-Update-261221)** · 21 December 2026 · [v1.5.3-Stable](Release-Update-261212)
+**[v1.6.1-Stable release notes](Release-Update-261224)** · 24 December 2026 · [v1.6.0-Stable](Release-Update-261221)
 
-[Downloads](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
+[Downloads](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.1) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
+
+For mixed OPNA and MSX extension scores, compilation stops with error 18 before saving if DATA reaches 16,384 bytes. Any existing MUB is preserved. Fixed PSG mixer initialization that muted tones in some songs. Notes are less likely to start too close together when FM voice setup and key-ons coincide on the first tick.
 
 **MUCOM88 for MSX — composing guide**
 
@@ -60,7 +62,7 @@ See **[Workflow](Workflow)** for the whole path, step by step.
 | **[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)** | FM voice, SCC wave and PCM-bank editing in the browser (replaces MUCVOICE) |
 | **[Limits and specs](Limits-and-Specs)** | Source, editor, page, DATA and memory limits |
 | [MUCScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCScope/MUCScope_User_Guide_EN.md) · [MUBScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUBScope/MUBScope_User_Guide_EN.md) | MSX2 or later. Standard Z80 shows the file browser. Z80B, R800 and OCM support the full display. |
-| **[v1.6.0-Stable release notes](Release-Update-261221)** | Installation, score recompilation and playback changes |
+| **[v1.6.1-Stable release notes](Release-Update-261224)** | Installation, score recompilation and playback changes |
 
 ---
 

@@ -2,7 +2,9 @@
 
 ## Current release
 
-[v1.6.0-Stable release notes](Release-Update-261221) · [Downloads](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
+[v1.6.1-Stable release notes](Release-Update-261224) · [Downloads](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.1) · Music DATA can occupy 96 KiB (98,304 bytes). The complete MUB can be larger when it includes tags and PCM. [Limits and specs](Limits-and-Specs)
+
+> **OPNA + MSX** — When a score combines OPNA and MSX extension parts, compiled DATA can occupy at most 16,383 bytes, including the directory, voices and end markers. At 16,384 bytes or more, compilation stops with `Mix >=16KiB` and error 18. The MSX music object has its own 4,096-byte limit including shared voices. These limits apply to internal data, not the size of the MUC or complete MUB file. Check that compilation succeeded before playing an existing MUB, which is left untouched on error.
 
 🇰🇷 [한국어](Workflow-ko) · 🇯🇵 [日本語](Workflow-ja) · ⬅ [Home](Home)
 
@@ -95,10 +97,10 @@ However you get files onto the MSX — SD card, DirAsDisk, floppy image — this
 Name the files short from the start: `SONG.MUC`, `VOICE.DAT`, `PCM01.BIN`. `#pcm` and `#voice` take 8.3 file names only (a stem of up to 8 characters and an extension of up to 3). A header that says
 
 ```muc
-#voice shinobivoice.dat
+#voice samplevoices.dat
 ```
 
-is refused with error 21 (`Name not 8.3`). Rename the file to an 8.3 name such as `SHINOBIV.DAT` and write the same name in the tag. Earlier versions cut the long name to its first eight characters; the current tools do not cut it, and they do **not** look up the `SHINOB~1.DAT` short-name alias that a file copied under a long name gets.
+is refused with error 21 (`Name not 8.3`). Rename the file to an 8.3 name such as `SAMPLEVO.DAT` and write the same name in the tag. Earlier versions cut the long name to its first eight characters; the current tools do not cut it, and they do **not** look up the `SHINOB~1.DAT` short-name alias that a file copied under a long name gets.
 
 Rename on the PC, before you copy, and fix the tag to match.
 
@@ -116,12 +118,12 @@ Line endings and character encoding both matter if you plan to compare a build b
 
 ### DOS on MSX1 or later
 
-In the `MUCs` sample folder containing `BOS010.MUC`, try the following commands. Use a writable copy of the folder to protect any MUB you have already made.
+In the `MUCs` sample folder containing `SONG.MUC`, try the following commands. Use a writable copy of the folder to protect any MUB you have already made.
 
 ```dos
-MUCPLAY BOS010.MUC
-MUC2MUB BOS010.MUC /P
-MUBPLAY BOS010.MUB
+MUCPLAY SONG.MUC
+MUC2MUB SONG.MUC /P
+MUBPLAY SONG.MUB
 ```
 
 `/P` embeds the PCM bank. Without it, keep the tagged PCM file alongside the MUB. To try a song without Makoto, use the [internal PSG example](MSX-Targets).

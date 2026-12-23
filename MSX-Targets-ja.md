@@ -1,6 +1,8 @@
 # MSX-MUSIC・内蔵PSGへの互換出力
 
-[v1.6.0-Stable の変更点](Release-Update-261221-ja)
+[v1.6.1-Stable の変更点](Release-Update-261224-ja)
+
+> **OPNA + MSX** — OPNA と MSX 拡張パートを併用する曲では、内部 DATA の上限はディレクトリ・音色・終端を含めて 16,383 バイトです。16,384 バイト以上では `Mix >=16KiB` とエラー 18 が表示されます。MSX 音楽オブジェクト単体では共有音色を含めて 4,096 バイトまでです。MUC や完成した MUB のファイルサイズは判定に使いません。既存の MUB はそのまま残るので、再生前にコンパイルの成功を確認してください。
 
 PSG・SCC・OPLLの行で使うMSXチップ拡張コマンドはパック形式 `msPb0103–010A` にコンパイルされます。[MSXチップ拡張コマンド](https://github.com/ToughkidDev/MUCOMSX/blob/main/MucoMSXExtension/readme.ja.md).
 

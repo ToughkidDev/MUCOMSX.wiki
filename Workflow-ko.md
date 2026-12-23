@@ -2,7 +2,9 @@
 
 ## 현재 배포본
 
-[v1.6.0-Stable 변경 사항](Release-Update-261221-ko) · [다운로드](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
+[v1.6.1-Stable 변경 사항](Release-Update-261224-ko) · [다운로드](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.1) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
+
+> **OPNA + MSX** — OPNA와 MSX 확장 파트를 함께 쓰는 곡은 컴파일한 내부 DATA가 최대 16,383바이트입니다. 디렉터리·음색·종료 바이트를 포함해 16,384바이트 이상이면 `Mix >=16KiB`와 오류 18이 표시됩니다. MSX 음악 객체 자체는 공유 음색을 포함해 최대 4,096바이트입니다. 원본 MUC나 최종 MUB의 파일 크기로 판정하지 않습니다. 기존 MUB는 그대로 남으므로 컴파일 성공 여부를 확인한 뒤 연주하세요.
 
 🇺🇸 [English](Workflow) · 🇯🇵 [日本語](Workflow-ja) · ⬅ [홈](Home-ko)
 
@@ -95,10 +97,10 @@ SD 카드든 DirAsDisk든 플로피 이미지든, 곡을 조용히 망가뜨리�
 처음부터 짧게 지으십시오. `SONG.MUC`, `VOICE.DAT`, `PCM01.BIN`. `#pcm`과 `#voice`에는 8.3 형식의 파일 이름만 쓸 수 있습니다(이름 8자, 확장자 3자까지). 헤더에
 
 ```muc
-#voice shinobivoice.dat
+#voice samplevoices.dat
 ```
 
-라고 적혀 있으면 오류 21(`Name not 8.3`)로 컴파일하지 않습니다. 파일 이름을 `SHINOBIV.DAT` 같은 8.3 이름으로 바꾸고 태그에도 같은 이름을 적으십시오. 이전 판은 긴 이름을 앞 여덟 글자로 잘라 열었지만, 지금은 자르지 않으며 긴 이름으로 복사한 파일에 붙는 `SHINOB~1.DAT` 같은 짧은 이름 별칭을 찾아 주지도 **않습니다.**
+라고 적혀 있으면 오류 21(`Name not 8.3`)로 컴파일하지 않습니다. 파일 이름을 `SAMPLEVO.DAT` 같은 8.3 이름으로 바꾸고 태그에도 같은 이름을 적으십시오. 이전 판은 긴 이름을 앞 여덟 글자로 잘라 열었지만, 지금은 자르지 않으며 긴 이름으로 복사한 파일에 붙는 `SHINOB~1.DAT` 같은 짧은 이름 별칭을 찾아 주지도 **않습니다.**
 
 복사하기 전에 PC에서 이름을 바꾸고, 태그도 맞춰 고치십시오.
 
@@ -116,12 +118,12 @@ SD 카드든 DirAsDisk든 플로피 이미지든, 곡을 조용히 망가뜨리�
 
 ### MSX1 이상에서 DOS로 실행
 
-`MUCs` 아래 `BOS010.MUC`가 있는 폴더에서 다음 명령을 실행하세요. 기존 MUB를 보존하려면 쓰기 가능한 폴더에 복사해 시험하세요.
+`MUCs` 아래 `SONG.MUC`가 있는 폴더에서 다음 명령을 실행하세요. 기존 MUB를 보존하려면 쓰기 가능한 폴더에 복사해 시험하세요.
 
 ```dos
-MUCPLAY BOS010.MUC
-MUC2MUB BOS010.MUC /P
-MUBPLAY BOS010.MUB
+MUCPLAY SONG.MUC
+MUC2MUB SONG.MUC /P
+MUBPLAY SONG.MUB
 ```
 
 `/P`는 PCM 뱅크를 MUB에 포함합니다. 생략하면 태그에 지정한 PCM 파일을 MUB와 같은 폴더에 두세요. Makoto 없이 들으려면 [내장 PSG 예제](MSX-Targets-ko)를 사용하세요.

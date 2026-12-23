@@ -1,8 +1,10 @@
 # SCC/SCC+ SSG extension and PCMInvert
 
-[v1.6.0-Stable release notes](Release-Update-261221) · Install the executables and their matching MXR files from the same package. Release old sessions before replacement.
+[v1.6.1-Stable release notes](Release-Update-261224) · Install the executables and their matching MXR files from the same package. Release old sessions before replacement.
 
-> With `#SSGExtend On`, v1.6 uses SCC+ first, then SCC. If neither chip is detected and Makoto is available, D, E and F play through the standard OPNA SSG without the extended waves. Missing hardware triggers a warning and playback continues. Noise and hardware envelopes use Makoto. MUB export needs no physical SCC.
+> **PSG** — Fixed PSG mixer initialization that muted tones in some songs.
+
+> With `#SSGExtend On`, v1.6.1 uses SCC+ first, then SCC. If neither chip is detected and Makoto is available, D, E and F play through the standard OPNA SSG without the extended waves. Missing hardware triggers a warning and playback continues. Noise and hardware envelopes use Makoto. MUB export needs no physical SCC.
 
 `#SSGExtend On` approximates mucomDotNET's virtual SSG waveforms with SCC or SCC+. It does not give a physical YM2608 arbitrary-waveform hardware. Unprefixed D/E/F tones use channels 1–3; noise stays on MAKOTO. MSXD/E/F remain internal PSG parts. FM, rhythm and ADPCM routing are unchanged. Ordinary SCC's shared channel 4/5 waveform is not used by this three-channel path.
 

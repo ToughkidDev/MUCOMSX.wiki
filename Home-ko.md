@@ -2,9 +2,11 @@
 
 ## 현재 배포본
 
-**[v1.6.0-Stable 변경 사항](Release-Update-261221-ko)** · 2026년 12월 21일 · [v1.5.3-Stable](Release-Update-261212-ko)
+**[v1.6.1-Stable 변경 사항](Release-Update-261224-ko)** · 2026년 12월 24일 · [v1.6.0-Stable](Release-Update-261221-ko)
 
-[다운로드](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
+[다운로드](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.1) · 컴파일된 음악 DATA의 한도는 96 KiB(98,304바이트)입니다. 태그와 PCM을 포함한 MUB 파일은 이보다 클 수 있습니다. [상세 사양](Limits-and-Specs)
+
+OPNA와 MSX 확장 파트를 함께 쓰는 곡은 내부 DATA가 16,384바이트 이상이면 저장 전에 오류 18로 중단합니다. 이전 MUB는 보존됩니다. 일부 곡에서 PSG 톤이 들리지 않던 믹서 초기화 문제를 수정했습니다. 첫 틱에 FM 음색 설정과 키온이 몰릴 때 발음 간격이 짧아지는 현상도 줄였습니다.
 
 **MUCOM88 for MSX — 작곡 가이드**
 
@@ -60,7 +62,7 @@ flowchart LR
 | **[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)** | 브라우저에서 FM 음색·SCC 파형·PCM 뱅크 편집 (MUCVOICE 대체) |
 | **[제한값과 사양](Limits-and-Specs)** | 소스·편집·페이지·DATA·메모리 한도 |
 | [MUCScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCScope/MUCScope_User_Guide_KO.md) · [MUBScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUBScope/MUBScope_User_Guide_KO.md) | MSX2 이상. 일반 Z80은 파일 브라우저, Z80B·R800·OCM은 전체 화면을 지원합니다. |
-| **[v1.6.0-Stable 변경 사항](Release-Update-261221-ko)** | 설치, 악보 재컴파일과 연주 변경 사항 |
+| **[v1.6.1-Stable 변경 사항](Release-Update-261224-ko)** | 설치, 악보 재컴파일과 연주 변경 사항 |
 
 MML 기본 문법과 컴파일 오류는 [MUCEdit 설명서](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCEdit/MUCEdit.md)를 확인하세요.
 

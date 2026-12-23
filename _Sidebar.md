@@ -3,6 +3,7 @@
 **🇺🇸 English**
 
 - [Home](Home)
+- [v1.6.1-Stable release notes](Release-Update-261224)
 - [v1.6.0-Stable release notes](Release-Update-261221)
 - [v1.5.3-Stable release notes](Release-Update-261212)
 - [v1.5.1-Stable release notes](Release-Update-261201)
@@ -18,6 +19,7 @@
 **🇰🇷 한국어**
 
 - [홈](Home-ko)
+- [v1.6.1-Stable 변경 사항](Release-Update-261224-ko)
 - [v1.6.0-Stable 변경 사항](Release-Update-261221-ko)
 - [v1.5.3-Stable 변경 사항](Release-Update-261212-ko)
 - [v1.5.1-Stable 변경 사항](Release-Update-261201-ko)
@@ -33,6 +35,7 @@
 **🇯🇵 日本語**
 
 - [ホーム](Home-ja)
+- [v1.6.1-Stable の変更点](Release-Update-261224-ja)
 - [v1.6.0-Stable の変更点](Release-Update-261221-ja)
 - [v1.5.3-Stable の変更点](Release-Update-261212-ja)
 - [v1.5.1-Stable の変更点](Release-Update-261201-ja)

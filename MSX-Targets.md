@@ -1,6 +1,8 @@
 # MSX-MUSIC and internal PSG compatibility targets
 
-[v1.6.0-Stable release notes](Release-Update-261221)
+[v1.6.1-Stable release notes](Release-Update-261224)
+
+> **OPNA + MSX** — When a score combines OPNA and MSX extension parts, compiled DATA can occupy at most 16,383 bytes, including the directory, voices and end markers. At 16,384 bytes or more, compilation stops with `Mix >=16KiB` and error 18. The MSX music object has its own 4,096-byte limit including shared voices. These limits apply to internal data, not the size of the MUC or complete MUB file. Check that compilation succeeded before playing an existing MUB, which is left untouched on error.
 
 The MSX chip extension commands on PSG, SCC and OPLL rows use packed profiles `msPb0103–010A`. See [MSX chip commands](https://github.com/ToughkidDev/MUCOMSX/blob/main/MucoMSXExtension/readme.md).
 

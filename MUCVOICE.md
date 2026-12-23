@@ -1,6 +1,6 @@
 # MUCVOICE v0.5beta — MSX voice editor
 
-> Archived MUCVOICE manual. For v1.6.0-Stable, edit FM voices, SCC waves and PCM banks in [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=en#banks) · [v1.6.0-Stable release notes](Release-Update-261221)
+> Archived MUCVOICE manual. For v1.6.1-Stable, edit FM voices, SCC waves and PCM banks in [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=en#banks) · [v1.6.1-Stable release notes](Release-Update-261224)
 
 [한국어](MUCVOICE-ko) · [日本語](MUCVOICE-ja)
 

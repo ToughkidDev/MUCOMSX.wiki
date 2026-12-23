@@ -1,6 +1,6 @@
 # MUCVOICE v0.5beta — MSX音色エディタ
 
-> 旧版のMUCVOICEマニュアルです。v1.6.0-StableでFM音色・SCC波形・PCMバンクを編集するには以下をご覧ください。 [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ja#banks) · [v1.6.0-Stable の変更点](Release-Update-261221-ja)
+> 旧版のMUCVOICEマニュアルです。v1.6.1-StableでFM音色・SCC波形・PCMバンクを編集するには以下をご覧ください。 [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ja#banks) · [v1.6.1-Stable の変更点](Release-Update-261224-ja)
 
 [한국어](MUCVOICE-ko) · [English](MUCVOICE)
 

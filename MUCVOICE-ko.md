@@ -1,6 +1,6 @@
 # MUCVOICE v0.5beta — MSX 음색 에디터
 
-> MUCVOICE 구버전 설명서입니다. v1.6.0-Stable의 FM 음색·SCC 파형·PCM 뱅크 편집은 다음 안내를 참고하세요. [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ko#banks) · [v1.6.0-Stable 변경 사항](Release-Update-261221-ko)
+> MUCVOICE 구버전 설명서입니다. v1.6.1-Stable의 FM 음색·SCC 파형·PCM 뱅크 편집은 다음 안내를 참고하세요. [MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/Manual/?lang=ko#banks) · [v1.6.1-Stable 변경 사항](Release-Update-261224-ko)
 
 [English](MUCVOICE) · [日本語](MUCVOICE-ja)
 

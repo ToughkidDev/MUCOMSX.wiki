@@ -2,9 +2,11 @@
 
 ## 現行版
 
-**[v1.6.0-Stable の変更点](Release-Update-261221-ja)** · 2026年12月21日 · [v1.5.3-Stable](Release-Update-261212-ja)
+**[v1.6.1-Stable の変更点](Release-Update-261224-ja)** · 2026年12月24日 · [v1.6.0-Stable](Release-Update-261221-ja)
 
-[ダウンロード](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.0) · コンパイルした音楽DATAの上限は96 KiB（98,304バイト）です。タグやPCMを含むMUBファイルはこれより大きくなることがあります。 [仕様](Limits-and-Specs)
+[ダウンロード](https://github.com/ToughkidDev/MUCOMSX/releases/tag/v1.6.1) · コンパイルした音楽DATAの上限は96 KiB（98,304バイト）です。タグやPCMを含むMUBファイルはこれより大きくなることがあります。 [仕様](Limits-and-Specs)
+
+OPNA と MSX 拡張パートを併用する曲で内部 DATA が 16,384 バイト以上になると、保存前にエラー 18 で停止します。既存の MUB は保持されます。 一部の曲で PSG のトーンが鳴らなくなるミキサーの初期化処理を修正しました。最初のティックに FM 音色設定とキーオンが集中した際に発音間隔が短くなる現象も軽減しました。
 
 **MUCOM88 for MSX — 作曲ガイド**
 
@@ -60,7 +62,7 @@ flowchart LR
 | **[MUCPlayground](https://toughkiddev.github.io/MUCOMSX/MUCPlayground/)** | ブラウザーでFM音色・SCC波形・PCMバンク編集（MUCVOICEの代替） |
 | **[制限と仕様](Limits-and-Specs)** | ソース・編集・ページ・DATA・メモリ上限 |
 | [MUCScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUCScope/MUCScope_User_Guide_JA.md) · [MUBScope](https://github.com/ToughkidDev/MUCOMSX/blob/main/MUBScope/MUBScope_User_Guide_JA.md) | MSX2以降。通常のZ80はファイルブラウザー、Z80B・R800・OCMは全画面表示に対応します。 |
-| **[v1.6.0-Stable の変更点](Release-Update-261221-ja)** | インストール、楽譜の再コンパイル、再生の変更点 |
+| **[v1.6.1-Stable の変更点](Release-Update-261224-ja)** | インストール、楽譜の再コンパイル、再生の変更点 |
 
 ---
 
